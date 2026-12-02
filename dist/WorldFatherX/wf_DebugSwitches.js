@@ -1,0 +1,14 @@
+export const debug_drawCamera = false;
+export const debug_collisionGrid = true;
+export const debug_collisionCells = true;
+export const debug_sceneCenterRings = false;
+export const debug_sceneCenter = false;
+export const debug_EntityDirection = true;
+export const debug_EntityVerticies = true;
+export const debug_EntityBoundingBox = true;
+export const debug_EntityNormals = true;
+export const debug_EntityCircumscribeRadius = true;
+export const debug_logPerformance = true;
+export const debug_WorldFatherTestCollisionGrid = true && debug_logPerformance;
+export const debug_WorldFatherTimeStep = true && debug_logPerformance;
+//# sourceMappingURL=wf_DebugSwitches.js.map

@@ -1,0 +1,1 @@
+{"version":3,"file":"wf_Camera.js","sourceRoot":"","sources":["../../../../src/WorldFatherX/wf_Entities/wf_InternalEntities/wf_Camera.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,2BAA2B,CAAC;AAEnD,MAAM,OAAO,YAAa,SAAQ,MAAM;IAE9B,OAAO,CAAC,EAAU,EAAE,gBAAgB,GAAY,KAAK,IAAS,CAAC;IACxE,YAAY,CAAC,EAAU;QAEtB,KAAK,CAAC,OAAO,CAAC,EAAE,EAAE,IAAI,CAAC,CAAC;IACzB,CAAC;CACD"}
