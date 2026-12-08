@@ -11,6 +11,18 @@ class ErrorManagerClass {
             throw new wf_ValidationError(message);
         }
     }
+    throwError(message = "unknown required error") {
+        throw new wf_DefaultError(message);
+    }
+}
+class wf_DefaultError extends Error {
+    field;
+    constructor(message, field) {
+        super(message);
+        this.field = field;
+        this.name = 'wf_DefaultError';
+        Object.setPrototypeOf(this, wf_DefaultError.prototype);
+    }
 }
 class wf_ValidationError extends Error {
     field;

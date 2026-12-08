@@ -27,6 +27,20 @@ export class Utils {
     static getDistance(pointOne, pointTwo) {
         return Math.hypot(pointTwo.x - pointOne.x, pointTwo.y - pointOne.y);
     }
+    static toDecimal(inputNum, inputBase) {
+        if (typeof (inputNum) != "number")
+            throw new Error("inputNum != number");
+        if (typeof (inputBase) != "number")
+            throw new Error("inputBase != number");
+        const digits = ErrorManager.setIfExists(Array.from(String(inputNum), Number), `wf_Utils.toDecimal(): Array.from(String(inputNum), Number) did not exist, setting digits`);
+        let currentPower = 1;
+        let total = 0;
+        for (let i = digits.length - 1; i > -1; i--) {
+            total += digits[i] * currentPower;
+            currentPower *= inputBase;
+        }
+        return total;
+    }
     static getShape(points, fitToFace = true) {
         const outShape = [];
         let minX = Infinity;

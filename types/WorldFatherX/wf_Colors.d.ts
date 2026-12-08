@@ -12,6 +12,7 @@ export declare class WFColor {
     toString(): string;
     invertString(): string;
     private cleanNumber;
+    static getFromHex(hexString: string): WFColor;
 }
 export declare class WFColors {
     static red: WFColor;
@@ -26,6 +27,10 @@ export declare class WFColors {
     static purple: WFColor;
     static magenta: WFColor;
     static ruby: WFColor;
+    static WorldFatherRed: WFColor;
+    static WorldFatherGrey: WFColor;
+    static white: WFColor;
+    static black: WFColor;
 }
 export declare class WFColorUtils {
     static hueRotate(color: WFColor, degrees: number): WFColor;

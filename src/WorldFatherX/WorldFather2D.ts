@@ -99,6 +99,14 @@ export class WorldFather2D
 
 	constructor(containerID: string, inherited: Record<string, any> = {})
 	{
+		// ==========| Icon Fonts |==========
+
+		const iconFont = new FontFace("iconFont", "url(../src/WorldFatherX/wf_Internals/SymbolsNerdFontMono-Regular.ttf)");
+		iconFont.load().then((loadedFont) =>
+		{
+			document.fonts.add(loadedFont);
+		});
+
 		// ==========| Cameras |==========
 		this._cameras = { "DefaultCamera": new CameraEntity({ engine: this }) };
 		const curCamera = ErrorManager.setIfExists(this._cameras["DefaultCamera"], `baseWorldFather.constructor(): this.cameras["DefaultCamera"] did not exist, setting curCamera`);
@@ -198,6 +206,12 @@ export class WorldFather2D
 		const curScene = ErrorManager.setIfExists(this._scenes[name], `wf_Rendered.constructor(): this.scenes[${name}] did not exist, setting this.context`);
 		this._currentScene = curScene;
 		curScene.onSwapTo();
+	}
+
+	createAndOrSwap(scene: typeof Scene, name: string, sceneOverrides: Record<string, any> = {})
+	{
+		if (this._scenes[name] == null) this.addScene(name, scene, sceneOverrides);
+		this.swapScene(name);
 	}
 
 	swapToLastScene()

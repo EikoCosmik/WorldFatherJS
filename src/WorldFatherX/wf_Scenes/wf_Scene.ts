@@ -7,7 +7,7 @@ import { Utils } from "../wf_Utils.js";
 
 export class Scene
 {
-	private _layers: Record<string, Entity[]> = { "_hindGrid": [], "default": [], "_foreGround": [] };
+	private _layers: Record<string, Entity[]> = { "_hindGrid": [], "default": [], "_foreGround": [], "_topUI": [] };
 	get layers(): Record<string, Entity[]> { return this._layers};
 
 	private _gridSize: number = 100;

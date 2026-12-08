@@ -11,6 +11,7 @@ export declare class Utils {
     static timeSince(lastTime: number, thisTime?: number): number;
     static trigWiggle(startTime: number, frequency: number, amplitude: number, func?: Function): number;
     static getDistance(pointOne: Point2D, pointTwo: Point2D): number;
+    static toDecimal(inputNum: number, inputBase: number): number;
     static getShape(points: number, fitToFace?: boolean): Point2D[];
     static forceMod(number: number, mod: number): number;
     static rotatePoint(x: number, y: number, angle: number, centerX?: number, centerY?: number): [number, number];

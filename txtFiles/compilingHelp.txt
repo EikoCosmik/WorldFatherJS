@@ -1,5 +1,0 @@
-Auto Compile on saves:
-	tsc --watch
-
-Force Rebuild:
-	tsc --build --force

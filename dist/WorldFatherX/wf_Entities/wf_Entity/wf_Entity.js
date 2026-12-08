@@ -112,6 +112,10 @@ export class Entity {
     get startTime() { return this._startTime; }
     _shape;
     get shape() { return this._shape; }
+    set shape(value) {
+        this._shape = value;
+        this._dirtyData = true;
+    }
     _color;
     get color() { return this._color; }
     set color(value) { this._color = value; }
@@ -126,6 +130,9 @@ export class Entity {
     _usingCollision = false;
     get usingCollision() { return this._usingCollision; }
     set usingCollision(value) { this._usingCollision = value; }
+    _useDraw;
+    get useDraw() { return this._useDraw; }
+    set useDraw(value) { this._useDraw = value; }
     _verticies = [];
     get verticies() { return this._verticies; }
     _normals = [];
@@ -134,16 +141,124 @@ export class Entity {
     get entityReference() { return this._entityReference; }
     _parent;
     get parent() { return this._parent; }
+    _useParentSize;
+    get useParentSize() { return this._useParentSize; }
     _isHover;
     get isHover() { return this._isHover; }
     _layer;
     get layer() { return this._layer; }
     _clickable;
     get clickable() { return this._clickable; }
+    set clickable(value) { this._clickable = value; }
+    _onClick;
+    get onClick() { return this._onClick; }
+    ;
     _updateID;
     get updateID() { return this._updateID; }
     ;
     _debugExtras = {};
+    _useText;
+    get useText() { return this._useText; }
+    set useText(value) { this._useText = value; }
+    _text;
+    get text() { return this._text; }
+    set text(value) { this._text = value; }
+    _font;
+    get font() { return this._font; }
+    set font(value) { this._font = value; }
+    _fontSize;
+    get fontSize() { return this._fontSize; }
+    set fontSize(value) { this._fontSize = value; }
+    _linePadding;
+    get linePadding() { return this._linePadding; }
+    set linePadding(value) { this._linePadding = value; }
+    _textColor;
+    get textColor() { return this._textColor; }
+    set textColor(value) { this._textColor = value; }
+    _textAlign;
+    get textAlign() { return this._textAlign; }
+    set textAlign(value) { this._textAlign = value; }
+    _textOutlineColor;
+    get textOutlineColor() { return this._textOutlineColor; }
+    set textOutlineColor(value) { this._textOutlineColor = value; }
+    _textOutlineWidth;
+    get textOutlineWidth() { return this._textOutlineWidth; }
+    set textOutlineWidth(value) { this._textOutlineWidth = value; }
+    _textWrap;
+    get textWrap() { return this._textWrap; }
+    set textWrap(value) { this._textWrap = value; }
+    _textPadding;
+    get textPadding() { return this._textPadding; }
+    set textPadding(value) { this._textPadding = value; }
+    _textSquish;
+    get textSquish() { return this._textSquish; }
+    set textSquish(value) { this._textSquish = value; }
+    _multiLineDirty;
+    get multiLineDirty() { return this._multiLineDirty; }
+    set multiLineDirty(value) { this._multiLineDirty = value; }
+    _textLineJoin;
+    get textLineJoin() { return this._textLineJoin; }
+    set textLineJoin(value) { this._textLineJoin = value; }
+    _textMiterLimit;
+    get textMiterLimit() { return this._textMiterLimit; }
+    set textMiterLimit(value) { this._textMiterLimit = value; }
+    _useImage;
+    get useImage() { return this._useImage; }
+    set useImage(value) {
+        this._useImage = value;
+        this.updateImageVariables();
+    }
+    _imageSrc;
+    get imageSrc() { return this._imageSrc; }
+    set imageSrc(value) {
+        this._imageSrc = value;
+        this.updateImageVariables();
+    }
+    _imageWidth;
+    get imageWidth() { return this._imageWidth; }
+    set imageWidth(value) { this._imageWidth = value; }
+    _imageHeight;
+    get imageHeight() { return this._imageHeight; }
+    set imageHeight(value) { this._imageHeight = value; }
+    _aspectRatio;
+    get aspectRatio() { return this._aspectRatio; }
+    set aspectRatio(value) { this._aspectRatio = value; }
+    _imagePaddingX;
+    get imagePaddingX() { return this._imagePaddingX; }
+    set imagePaddingX(value) { this._imagePaddingX = value; }
+    _imagePaddingY;
+    get imagePaddingY() { return this._imagePaddingY; }
+    set imagePaddingY(value) { this._imagePaddingY = value; }
+    _image;
+    get image() { return this._image; }
+    _imageDirty;
+    get imageDirty() { return this._imageDirty; }
+    _borderWidth;
+    get borderWidth() { return this._borderWidth; }
+    set borderWidth(value) { this._borderWidth = value; }
+    _borderColor;
+    get borderColor() { return this._borderColor; }
+    set borderColor(value) { this._borderColor = value; }
+    _paddingX;
+    get paddingX() { return this._paddingX; }
+    set paddingX(value) { this._paddingX = value; }
+    _paddingY;
+    get paddingY() { return this._paddingY; }
+    set paddingY(value) { this._paddingY = value; }
+    _borderRadius;
+    get borderRadius() { return this._borderRadius; }
+    set borderRadius(value) { this._borderRadius = value; }
+    _fillImage;
+    get fillImage() { return this._fillImage; }
+    set fillImage(value) { this._fillImage = value; }
+    _minWorldX = Infinity;
+    get minWorldX() { return this._minWorldX; }
+    _maxWorldX = -Infinity;
+    get maxWorldX() { return this._maxWorldX; }
+    _minWorldY = Infinity;
+    get minWorldY() { return this._minWorldY; }
+    _maxWorldY = -Infinity;
+    get maxWorldY() { return this._maxWorldY; }
     constructor(inherited = {}) {
         this._WorldFather = ErrorManager.setIfExists(inherited["engine"], `wf_Entity.constructor(): inherited["engine"] did not exist, setting this._WorldFather`);
         this._Scene = inherited["scene"];
@@ -161,15 +276,51 @@ export class Entity {
         this._worldRotation = inherited["rotation"] ?? 0;
         this._width = inherited["width"] ?? 100;
         this._height = inherited["height"] ?? 100;
+        this._halfWidth = inherited["width"] ?? this._width * 0.5;
+        this._halfHeight = inherited["height"] ?? this._height * 0.5;
         this._color = inherited["color"] ?? WFColors.magenta;
         this._startTime = Date.now();
         this._collisionGridCells = [];
         this._collisionTestedAgainst = [];
+        this._useDraw = inherited["useDraw"] ?? true;
         this._shape = inherited["shape"] ?? Utils.getShape(4);
         this._isHover = false;
         this._layer = inherited["layer"];
         this._clickable = inherited["clickable"] ?? false;
+        this._onClick = inherited["onClick"] ?? function () { };
         this._updateID = -1;
+        this._useParentSize = false;
+        this._borderWidth = inherited["borderWidth"] ?? 0;
+        this._borderColor = inherited["borderColor"] ?? WFColors.yellow;
+        this._paddingX = inherited["paddingX"] ?? 0;
+        this._paddingY = inherited["paddingY"] ?? 0;
+        this._borderRadius = inherited["borderRadius"] ?? 0;
+        this._useText = inherited["useText"] ?? false;
+        this._text = inherited["text"] ?? ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."];
+        this._font = inherited["font"] ?? "Arial";
+        this._fontSize = inherited["fontSize"] ?? 25;
+        this._linePadding = inherited["linePadding"] ?? 2;
+        this._textColor = inherited["textColor"] ?? WFColors.aqua;
+        this._textAlign = inherited["textAlign"] ?? "center";
+        this._textOutlineColor = inherited["textOutlineColor"] ?? WFColors.red;
+        this._textOutlineWidth = inherited["textOutlineWidth"] ?? 0;
+        this._textWrap = inherited["textWrap"] ?? true;
+        this._textSquish = inherited["textSquish"] ?? true;
+        this._multiLineDirty = true;
+        this._textPadding = inherited["textPadding"] ?? 10;
+        this._textLineJoin = inherited["textLineJoin"] ?? "round";
+        this._textMiterLimit = inherited["textMiterLimit"] ?? inherited["fontSize"] ?? 25;
+        this._useImage = inherited["useImage"] ?? false;
+        this._imageSrc = inherited["imageSrc"] ?? "";
+        this._imageWidth = inherited["imageWidth"] ?? this.width;
+        this._imageHeight = inherited["imageHeight"] ?? this.height;
+        this._aspectRatio = inherited["aspectRatio"] ?? -1;
+        this._imagePaddingX = inherited["imagePaddingX"] ?? 0;
+        this._imagePaddingY = inherited["imagePaddingY"] ?? 0;
+        this._imageDirty = inherited["imageDirty"] ?? false;
+        this._image = inherited["image"] ?? { isReady: false, image: null };
+        this._fillImage = inherited["fillImage"] ?? false;
+        this.updateImageVariables();
     }
     _initialise() {
         this._ready = true;
@@ -199,25 +350,30 @@ export class Entity {
     onUpdate(dt) { }
     _draw(ctx) {
         ctx.save();
-        this.draw(ctx);
+        if (this._useDraw)
+            this.draw(ctx);
+        if (this._useImage)
+            this.drawImage(ctx);
+        if (this._useText)
+            this.drawText(ctx);
         this._drawDebuging?.(ctx);
         ctx.restore();
     }
     draw(ctx) {
         ctx.fillStyle = this._color.toString();
-        this._getPath(ctx);
-        ctx.fill();
-    }
-    _getPath(ctx) {
         ctx.beginPath();
-        for (let i = 0; i < this._verticies.length; i++) {
-            const vert = ErrorManager.setIfExists(this._verticies[i], `wf_Entity.draw(): this._verticies[i] did not exist, setting vert`);
+        this._tracePath(ctx, this._verticies);
+        ctx.closePath();
+        ctx.fill("evenodd");
+    }
+    _tracePath(ctx, vertexArray) {
+        for (let i = 0; i < vertexArray.length; i++) {
+            const vert = ErrorManager.setIfExists(vertexArray[i], `wf_Entity.draw(): this._verticies[i] did not exist, setting vert`);
             if (i == 0)
                 ctx.moveTo(vert.x, vert.y);
             else
                 ctx.lineTo(vert.x, vert.y);
         }
-        ctx.closePath();
     }
     _drawDebuging(ctx) {
         if (debug_EntityVerticies) {
@@ -233,7 +389,7 @@ export class Entity {
         }
         if (debug_EntityBoundingBox) {
             ctx.save();
-            this._getPath(ctx);
+            this._tracePath(ctx, this._verticies);
             ctx.clip();
             ctx.beginPath();
             for (let i = 0; i < this.verticies.length; i++) {
@@ -314,6 +470,12 @@ export class Entity {
     }
     onCollision(collidedObject) { }
     _updateWorldData() {
+        if (this._useParentSize) {
+            if (this.parent != undefined) {
+                this.width = this.parent.width;
+                this.height = this.parent.height;
+            }
+        }
         this.updateWorldData();
         this._setWorldRotation();
         this._setWorldPosition();
@@ -347,9 +509,16 @@ export class Entity {
         if (this.parent != null) {
             const parent = this.parent;
             const parentRotation = parent.worldRotation;
-            outRotation = parentRotation;
+            outRotation += parentRotation;
         }
         this.worldRotation = outRotation;
+    }
+    shapeArrayToWorldVetexArray(shapeArray) {
+        let outArray = [];
+        shapeArray.forEach(shapePoint => {
+            outArray.push(this.getWorldVertex(shapePoint));
+        });
+        return outArray;
     }
     getWorldVertex(vertexIn) {
         const scaledX = vertexIn.x * this._width;
@@ -362,12 +531,24 @@ export class Entity {
         const maxRadiusCheck = Utils.getDistance(outPoint, { x: this._worldPositionX, y: this._worldPositionY });
         if (maxRadiusCheck > this._maxRadius)
             this._maxRadius = maxRadiusCheck;
+        if (outX < this.minWorldX)
+            this._minWorldX = outX;
+        if (outX > this.maxWorldX)
+            this._maxWorldX = outX;
+        if (outY < this.minWorldY)
+            this._minWorldY = outY;
+        if (outY > this.maxWorldY)
+            this._maxWorldY = outY;
         return outPoint;
     }
     _updateWorldShape() {
         let verticies = [null, null, null, null];
         const normals = [];
         this._maxRadius = 0;
+        this._minWorldX = Infinity;
+        this._maxWorldX = -Infinity;
+        this._minWorldY = Infinity;
+        this._maxWorldY = -Infinity;
         for (let i = 0; i < this._shape.length; i++) {
             verticies[i] = (verticies[i] != null) ? verticies[i] : this.getWorldVertex(ErrorManager.setIfExists(this._shape[i], `wf_Entity_WorldData._updateWorldShape(): this.shape[i] did not exist, setting verticies[i]`));
             verticies[(i + 1) % verticies.length] = (verticies[(i + 1) % verticies.length] != null) ? verticies[(i + 1) % verticies.length] : this.getWorldVertex(ErrorManager.setIfExists(this._shape[(i + 1) % verticies.length], `wf_Entity_WorldData._updateWorldShape(): this.shape[i] did not exist, setting verticies[(i + 1) % verticies.length]`));
@@ -390,13 +571,126 @@ export class Entity {
     addReference(entity) {
         this._entityReference[entity.id] = entity;
     }
-    setParent(entity) {
+    setParent(entity, useSize = false) {
         this._parent = entity;
         entity.addReference(this);
+        if (useSize) {
+            this._useParentSize = true;
+        }
+        this._dirtyData = true;
     }
     _testHover(worldCoords) {
         this._isHover = Utils.isInsidePolygon(this, worldCoords);
     }
-    onClicked(worldCoords, coords, data = {}) { }
+    onClicked(worldCoords, coords, data = {}) {
+        this._onClick(worldCoords, coords, data);
+    }
+    drawText(ctx) {
+        if (!Array.isArray(this._text))
+            this._text = [this._text];
+        ctx.textBaseline = "middle";
+        ctx.textAlign = this._textAlign;
+        ctx.font = `${this._fontSize}px ${this._font}`;
+        ctx.lineWidth = this._textOutlineWidth;
+        ctx.strokeStyle = this._textOutlineColor.toString();
+        ctx.fillStyle = this._textColor.toString();
+        ctx.lineJoin = this._textLineJoin;
+        ctx.miterLimit = this._textMiterLimit;
+        let posX = 0;
+        switch (this._textAlign) {
+            case "left":
+                posX = (-this.width * 0.5) + this._textPadding * 0.5 + this._borderWidth * 0.5;
+                break;
+            case "right":
+                posX = (this.width * 0.5) - this._textPadding * 0.5 - this._borderWidth * 0.5;
+                break;
+        }
+        if (this.textWrap && this.multiLineDirty) {
+            this.testMultiLine(ctx);
+        }
+        ctx.save();
+        this._resetCamera(ctx);
+        ctx.translate(this._worldPositionX, this._worldPositionY);
+        ctx.rotate(Utils.getRadians(this._worldRotation));
+        if (this.textSquish) {
+            const boxHeight = this.height - this.borderWidth - this.textPadding;
+            let renderHeight = this._text.length * (this.fontSize + this._linePadding) - this._linePadding;
+            if (renderHeight > boxHeight) {
+                ctx.scale(1, boxHeight / renderHeight);
+            }
+        }
+        for (let i = 0; i < this._text.length; i++) {
+            const posY = ((-this._text.length * 0.5 + i) * (this._fontSize + this._linePadding)) + this._fontSize * 0.5 + this._linePadding;
+            const text = ErrorManager.setIfExists(this._text[i], `wf_Entity.drawText(): this._text[i] did not exist, setting text`);
+            ctx.beginPath();
+            if (this._textOutlineWidth > 0)
+                ctx.strokeText(text, posX, posY, this._width - this._textPadding - this.borderWidth);
+            ctx.fillText(text, posX, posY, this._width - this._textPadding - this.borderWidth);
+        }
+        ctx.restore();
+    }
+    testMultiLine(ctx) {
+        this._text = [this._text.join(" ")];
+        const newLineArr = ErrorManager.setIfExists(this._text[0]?.split(" "), `wf_Entity.testMultiLine(): this._text[0].split(" ") did not exist, setting text`);
+        let stopper = Infinity;
+        let curLine = "";
+        for (let i = 0; i < stopper; i++) {
+            if (newLineArr[0].includes("\n")) {
+                const lineBroken = newLineArr.shift().split('\n');
+                this._text[i] = (curLine == "") ? lineBroken.shift() : curLine + " " + lineBroken.shift();
+                newLineArr.unshift(lineBroken.join("\n"));
+                curLine = "";
+            }
+            else if (ctx.measureText(curLine + newLineArr[0]).width < this._width - this._textPadding - this._borderWidth) {
+                curLine += (curLine == "") ? newLineArr.shift() : " " + newLineArr.shift();
+                i--;
+            }
+            else if (ctx.measureText(newLineArr[0]).width > this._width - this._textPadding - this._borderWidth && curLine == "") {
+                this._text[i] = newLineArr.shift();
+            }
+            else {
+                this._text[i] = curLine;
+                curLine = "";
+            }
+            if (newLineArr.length == 0) {
+                if (curLine != "")
+                    this._text[i + 1] = curLine;
+                stopper = -Infinity;
+            }
+        }
+        this._multiLineDirty = false;
+    }
+    updateImageVariables() {
+        if (this._imageSrc != null) {
+            this._image = { isReady: false, image: new Image() };
+            this._image["image"].src = this._imageSrc;
+            this._image["image"].onload = () => {
+                this._image["isReady"] = true;
+            };
+            this._imageDirty = true;
+        }
+    }
+    drawImage(ctx) {
+        if (this._imageDirty)
+            this.calcRatio();
+        ctx.save();
+        this._resetCamera(ctx);
+        ctx.translate(this._worldPositionX, this._worldPositionY);
+        ctx.rotate(Utils.getRadians(this._worldRotation));
+        const drawWidth = (this._fillImage) ? this._width - this.imagePaddingX - this._borderWidth : this._imageWidth;
+        const drawHeight = (this._fillImage) ? this._height - this._imagePaddingY - this._borderWidth : this._imageHeight;
+        if (this._image["isReady"])
+            ctx.drawImage(this._image["image"], -drawWidth * 0.5, -drawHeight * 0.5, drawWidth, drawHeight);
+        ctx.restore();
+    }
+    calcRatio() {
+        const paddedWidth = this._width - this._imagePaddingX - this._borderWidth;
+        const paddedHeight = this._height - this._imagePaddingY - this._borderWidth;
+        const isWidthSmaller = paddedWidth < paddedHeight;
+        const aspectRatio = (this._aspectRatio > 1) ? 1 / this._aspectRatio : this._aspectRatio;
+        this._imageHeight = (isWidthSmaller) ? paddedWidth * aspectRatio : paddedHeight;
+        this._imageWidth = (isWidthSmaller) ? paddedWidth : paddedHeight * aspectRatio;
+        this._imageDirty = false;
+    }
 }
 //# sourceMappingURL=wf_Entity.js.map

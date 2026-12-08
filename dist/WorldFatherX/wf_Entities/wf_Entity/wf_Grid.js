@@ -33,7 +33,9 @@ export class Grid extends Entity {
     draw(ctx) {
         if (this.drawGrid) {
             ctx.strokeStyle = this.color.toString();
-            this._getPath(ctx);
+            ctx.beginPath();
+            this._tracePath(ctx, this.verticies);
+            ctx.closePath();
             ctx.stroke();
         }
         if (this.drawCells) {
@@ -119,7 +121,8 @@ export class Grid extends Entity {
                     currentRow.push(oldCell);
                 }
                 else {
-                    const newCell = new GridCell({ name: `GridCell${i}${j}`, engine: this.WorldFather, width: columnWidth, height: rowHeight, positionX: cellPositionX, positionY: cellPositionY, parent: this, color: this.cellColor });
+                    const newCell = new GridCell({ name: `GridCell${i}${j}`, engine: this.WorldFather, width: columnWidth, height: rowHeight, positionX: cellPositionX, positionY: cellPositionY, color: this.cellColor });
+                    newCell.setParent(this);
                     newCell._initialise();
                     currentRow.push(newCell);
                     this.addReference(newCell);
@@ -146,5 +149,12 @@ export class Grid extends Entity {
     }
 }
 class GridCell extends Entity {
+    draw(ctx) {
+        ctx.strokeStyle = this.color.invertString();
+        ctx.beginPath();
+        this._tracePath(ctx, this.verticies);
+        ctx.closePath();
+        ctx.stroke();
+    }
 }
 //# sourceMappingURL=wf_Grid.js.map

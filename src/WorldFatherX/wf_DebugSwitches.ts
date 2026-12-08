@@ -12,21 +12,21 @@
 export const debug_drawCamera: boolean = false;
 
 // =====| Collision |=====
-export const debug_collisionGrid: boolean = true;
-export const debug_collisionCells: boolean = true;
+export const debug_collisionGrid: boolean = false;
+export const debug_collisionCells: boolean = false;
 
 // =====| Scene |=====
 export const debug_sceneCenterRings: boolean = false;
 export const debug_sceneCenter: boolean = false;
 
 // =====| Entity |=====
-export const debug_EntityDirection: boolean = true;
-export const debug_EntityVerticies: boolean = true;
-export const debug_EntityBoundingBox: boolean = true;
-export const debug_EntityNormals: boolean = true;
-export const debug_EntityCircumscribeRadius: boolean = true;
+export const debug_EntityDirection: boolean = false;
+export const debug_EntityVerticies: boolean = false;
+export const debug_EntityBoundingBox: boolean = false;
+export const debug_EntityNormals: boolean = false;
+export const debug_EntityCircumscribeRadius: boolean = false;
 
 // =====| Performance |=====
-export const debug_logPerformance: boolean = true; 
+export const debug_logPerformance: boolean = false; 
 export const debug_WorldFatherTestCollisionGrid: boolean = true && debug_logPerformance;
 export const debug_WorldFatherTimeStep: boolean = true && debug_logPerformance;

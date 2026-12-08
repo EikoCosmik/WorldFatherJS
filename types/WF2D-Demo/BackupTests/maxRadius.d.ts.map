@@ -1,0 +1,1 @@
+{"version":3,"file":"maxRadius.d.ts","sourceRoot":"","sources":["../../../src/WF2D-Demo/BackupTests/maxRadius.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,KAAK,EAAE,MAAM,0CAA0C,CAAC;AAGjE,OAAO,EAAE,OAAO,EAAE,MAAM,sCAAsC,CAAC;AAE/D,qBAAa,SAAU,SAAQ,KAAK;IAE1B,OAAO,IAAI,IAAI,CAGvB;IAEQ,UAAU,CAAC,WAAW,EAAE,OAAO,EAAE,MAAM,EAAE,UAAU,EAAE,IAAI,KAAK,QAGtE;CACD"}

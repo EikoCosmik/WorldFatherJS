@@ -66,6 +66,7 @@ export declare class WorldFather2D {
     stop(): void;
     addScene(name: string, scene: typeof Scene, sceneOverrides?: Record<string, any>): void;
     swapScene(name: string): void;
+    createAndOrSwap(scene: typeof Scene, name: string, sceneOverrides?: Record<string, any>): void;
     swapToLastScene(): void;
     addCamera(name: string, overrides?: Record<string, any>): void;
     swapCamera(name: string): void;

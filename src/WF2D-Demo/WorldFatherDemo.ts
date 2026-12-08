@@ -1,13 +1,10 @@
 import { WorldFather2D } from "../WorldFatherX/WorldFather2D.js";
-import { testScene } from "./testScene.js";
-import { gridScene } from "./gridScene.js";
-import { maxRadius } from "./maxRadius.js";
-import { collisionSpeedTest } from "./collisionSpeedTest.js";
+import { demoScreen } from "./demoScreen.js";
+import { statusBars } from "./Tests/statusBars.js";
+//import { UITest } from "./Tests/uiTest.js";
 
-const WorldFather = new WorldFather2D("wfTest", { targetFPS: 50 });
-WorldFather.addScene("testScene", testScene);
-WorldFather.addScene("gridScene", gridScene);
-WorldFather.addScene("collisionSpeedTest", collisionSpeedTest);
-WorldFather.addScene("maxRadius", maxRadius);
-WorldFather.swapScene("testScene");
+const WorldFather = new WorldFather2D("wfTest");
+WorldFather.addScene("demoScreen", demoScreen);
+WorldFather.addScene("curTest", statusBars);
+WorldFather.swapScene("demoScreen");
 WorldFather.start();

@@ -30,6 +30,17 @@ export class WFColor
 		const clamped = Utils.clamp(num, 0, 255);
 		return clamped.toString(16).padStart(2, '0');
 	}
+
+	static getFromHex(hexString: string): WFColor
+	{
+		const splitString = hexString.match(/#?(.{2})/g);
+		if (splitString != null && splitString[1] != null && splitString[2] != null)
+		{
+			const newColor = new WFColor({ r: parseInt(splitString[0], 16), g: parseInt(splitString[1], 16), b: parseInt(splitString[2], 16) });
+			return newColor;
+		}
+		return WFColors.magenta;
+	}
 }
 
 export class WFColors
@@ -46,6 +57,16 @@ export class WFColors
 	static purple: WFColor = new WFColor({ r: 127, g: 0, b: 255 });
 	static magenta: WFColor = new WFColor({ r: 255, g: 0, b: 255 });
 	static ruby: WFColor = new WFColor({ r: 255, g: 0, b: 127 });
+
+
+
+	static WorldFatherRed: WFColor = new WFColor({ r: 119, g: 0, b: 0 });
+	static WorldFatherGrey: WFColor = new WFColor({ r: 17, g: 17, b: 17 });
+
+
+
+	static white: WFColor = new WFColor({ r: 254, g: 254, b: 254 });
+	static black: WFColor = new WFColor({ r: 0, g: 0, b: 0 });
 }
 
 export class WFColorUtils

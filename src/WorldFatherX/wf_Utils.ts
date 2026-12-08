@@ -50,6 +50,25 @@ export class Utils
 		return Math.hypot(pointTwo.x - pointOne.x, pointTwo.y - pointOne.y);
 	}
 
+	static toDecimal(inputNum: number, inputBase: number)
+	{
+		if (typeof (inputNum) != "number") throw new Error("inputNum != number");
+		if (typeof (inputBase) != "number") throw new Error("inputBase != number");
+		
+		const digits = ErrorManager.setIfExists(Array.from(String(inputNum), Number), `wf_Utils.toDecimal(): Array.from(String(inputNum), Number) did not exist, setting digits`);
+
+		let currentPower = 1;
+		let total = 0;
+
+		for (let i = digits.length - 1; i > -1; i--)
+		{
+			total += digits[i] * currentPower;
+			currentPower *= inputBase;
+		}
+
+		return total;
+	}
+
 	// Shape Helpers
 
 	static getShape(points: number, fitToFace: boolean = true): Point2D[]
@@ -278,40 +297,3 @@ export class Utils
 		return inside;
 	}
 }
-
-// class Drawers
-// {
-// 	constructor(wf)
-// 	{
-// 		this.wf = wf;
-// 	}
-
-// 	roundedBox(ctx, obj)
-// 	{
-// 		if (obj.verifiedUtilsDrawersRoundedBoxVars == null)
-// 		{
-// 			this.wf.ErrorManager.required(obj.color, `Utils.Drawers.roundedBox: color is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.borderColor, `Utils.Drawers.roundedBox: borderColor is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.borderWidth, `Utils.Drawers.roundedBox: borderWidth is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.halfWidth, `Utils.Drawers.roundedBox: halfWidth is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.paddingX, `Utils.Drawers.roundedBox: paddingX is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.halfHeight, `Utils.Drawers.roundedBox: halfHeight is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.paddingY, `Utils.Drawers.roundedBox: paddingY is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.width, `Utils.Drawers.roundedBox: width is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.height, `Utils.Drawers.roundedBox: height is required on ${obj.tag}`);
-// 			this.wf.ErrorManager.required(obj.borderRadius, `Utils.Drawers.borderRadius: height is required on ${obj.tag}`);
-// 			obj.verifiedUtilsDrawersRoundedBoxVars = true;
-// 		} 
-
-// 		ctx.lineWidth = obj.borderWidth;
-// 		ctx.strokeStyle = obj.borderColor;
-// 		ctx.fillStyle = obj.color;
-
-// 		ctx.beginPath();
-// 		ctx.roundRect(-obj.halfWidth + obj.paddingX, -obj.halfHeight + obj.paddingY, obj.width - obj.paddingX * 2, obj.height - obj.paddingY * 2, obj.borderRadius);
-// 		ctx.closePath();
-
-// 		if (obj.borderWidth > 0) ctx.stroke();
-// 		ctx.fill();
-// 	}
-// }

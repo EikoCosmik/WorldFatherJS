@@ -152,6 +152,11 @@ export class Entity
 	
 	private _shape: Point2D[];
 	get shape(): Point2D[] { return this._shape; }
+	set shape(value: Point2D[]) 
+	{
+		this._shape = value;
+		this._dirtyData = true;
+	}
 	
 	private _color: WFColor;
 	get color(): WFColor { return this._color; }
@@ -172,6 +177,10 @@ export class Entity
 	private _usingCollision: boolean = false;
 	get usingCollision(): boolean { return this._usingCollision; }
 	set usingCollision(value: boolean) { this._usingCollision = value; }
+
+	private _useDraw: boolean;
+	get useDraw(): boolean { return this._useDraw; }
+	set useDraw(value: boolean) { this._useDraw = value; }
 	
 	private _verticies: Point2D[] = [];
 	get verticies(): Point2D[] { return this._verticies; }
@@ -185,6 +194,9 @@ export class Entity
 	private _parent: Entity | undefined;
 	get parent(): Entity | undefined { return this._parent; }
 
+	private _useParentSize: boolean;
+	get useParentSize(): boolean { return this._useParentSize; }
+
 	private _isHover: boolean;
 	get isHover(): boolean { return this._isHover }
 	
@@ -193,11 +205,161 @@ export class Entity
 
 	private _clickable: boolean;
 	get clickable(): boolean { return this._clickable }
+	set clickable(value: boolean) { this._clickable = value; }
+
+	private _onClick: Function;
+	get onClick(): Function { return this._onClick };
 
 	private _updateID: number;
 	get updateID(): number { return this._updateID };
 
 	protected _debugExtras: Record<string, any> = {};
+
+	// private _useImage: boolean;
+	// get useImage(): boolean { return this._useImage }
+	// set useImage(value: boolean) { this._useImage = value; }
+
+	private _useText: boolean;
+	get useText(): boolean { return this._useText }
+	set useText(value: boolean) { this._useText = value; }
+
+	private _text: string[];
+	get text(): string[] { return this._text }
+	set text(value: string[]) { this._text = value; }
+
+	private _font: string;
+	get font(): string { return this._font }
+	set font(value: string) { this._font = value; }
+
+	private _fontSize: number;
+	get fontSize(): number { return this._fontSize }
+	set fontSize(value: number) { this._fontSize = value; }
+
+	private _linePadding: number;
+	get linePadding(): number { return this._linePadding }
+	set linePadding(value: number) { this._linePadding = value; }
+
+	private _textColor: WFColor;
+	get textColor(): WFColor { return this._textColor }
+	set textColor(value: WFColor) { this._textColor = value; }
+
+	private _textAlign: CanvasTextAlign;
+	get textAlign(): CanvasTextAlign { return this._textAlign }
+	set textAlign(value: CanvasTextAlign) { this._textAlign = value; }
+
+	private _textOutlineColor: WFColor;
+	get textOutlineColor(): WFColor { return this._textOutlineColor }
+	set textOutlineColor(value: WFColor) { this._textOutlineColor = value; }
+
+	private _textOutlineWidth: number;
+	get textOutlineWidth(): number { return this._textOutlineWidth }
+	set textOutlineWidth(value: number) { this._textOutlineWidth = value; }
+	
+	private _textWrap: number;
+	get textWrap(): number { return this._textWrap }
+	set textWrap(value: number) { this._textWrap = value; }
+
+	private _textPadding: number;
+	get textPadding(): number { return this._textPadding }
+	set textPadding(value: number) { this._textPadding = value; }
+
+	private _textSquish: number;
+	get textSquish(): number { return this._textSquish }
+	set textSquish(value: number) { this._textSquish = value; }
+
+	private _multiLineDirty: boolean;
+	get multiLineDirty(): boolean { return this._multiLineDirty }
+	set multiLineDirty(value: boolean) { this._multiLineDirty = value; }
+
+	//private _textBaseline: boolean;
+	//get textBaseline(): boolean { return this._textBaseline }
+	//set textBaseline(value: boolean) { this._textBaseline = value; }
+
+	private _textLineJoin: CanvasLineJoin;
+	get textLineJoin(): CanvasLineJoin { return this._textLineJoin }
+	set textLineJoin(value: CanvasLineJoin) { this._textLineJoin = value; }
+
+	private _textMiterLimit: number;
+	get textMiterLimit(): number { return this._textMiterLimit }
+	set textMiterLimit(value: number) { this._textMiterLimit = value; }
+	
+	private _useImage: boolean;
+	get useImage(): boolean { return this._useImage }
+	set useImage(value: boolean) 
+	{
+		this._useImage = value;
+		this.updateImageVariables();
+	}
+
+	private _imageSrc: string;
+	get imageSrc(): string { return this._imageSrc }
+	set imageSrc(value: string)
+	{ 
+		this._imageSrc = value;
+		this.updateImageVariables();
+	}
+
+	private _imageWidth: number;
+	get imageWidth(): number { return this._imageWidth }
+	set imageWidth(value: number) { this._imageWidth = value; }
+
+	private _imageHeight: number;
+	get imageHeight(): number { return this._imageHeight }
+	set imageHeight(value: number) { this._imageHeight = value; }
+
+	private _aspectRatio: number;
+	get aspectRatio(): number { return this._aspectRatio }
+	set aspectRatio(value: number) { this._aspectRatio = value; }
+
+	private _imagePaddingX: number;
+	get imagePaddingX(): number { return this._imagePaddingX }
+	set imagePaddingX(value: number) { this._imagePaddingX = value; }
+
+	private _imagePaddingY: number;
+	get imagePaddingY(): number { return this._imagePaddingY }
+	set imagePaddingY(value: number) { this._imagePaddingY = value; }
+
+	private _image: Record<string, any>;
+	get image(): Record<string, any> { return this._image }
+
+	private _imageDirty: boolean;
+	get imageDirty(): boolean { return this._imageDirty }
+
+	private _borderWidth: number;
+	get borderWidth(): number { return this._borderWidth }
+	set borderWidth(value: number) { this._borderWidth = value; }
+	
+	private _borderColor: WFColor;
+	get borderColor(): WFColor { return this._borderColor }
+	set borderColor(value: WFColor) { this._borderColor = value; }
+	
+	private _paddingX: number;
+	get paddingX(): number { return this._paddingX }
+	set paddingX(value: number) { this._paddingX = value; }
+	
+	private _paddingY: number;
+	get paddingY(): number { return this._paddingY }
+	set paddingY(value: number) { this._paddingY = value; }
+	
+	private _borderRadius: number | number[];
+	get borderRadius(): number | number[] { return this._borderRadius }
+	set borderRadius(value: number | number[]) { this._borderRadius = value; }
+
+	private _fillImage: boolean;
+	get fillImage(): boolean { return this._fillImage }
+	set fillImage(value: boolean) { this._fillImage = value; }
+
+	private _minWorldX: number = Infinity;
+	get minWorldX(): number { return this._minWorldX }
+
+	private _maxWorldX: number = -Infinity;
+	get maxWorldX(): number { return this._maxWorldX }
+
+	private _minWorldY: number = Infinity;
+	get minWorldY(): number { return this._minWorldY }
+
+	private _maxWorldY: number = -Infinity;
+	get maxWorldY(): number { return this._maxWorldY }
 
 	constructor(inherited: Record<string, any> = {})
 	{
@@ -217,15 +379,54 @@ export class Entity
 		this._worldRotation = inherited["rotation"] ?? 0;
 		this._width = inherited["width"] ?? 100;
 		this._height = inherited["height"] ?? 100;
+		this._halfWidth = inherited["width"] ?? this._width * 0.5;
+		this._halfHeight = inherited["height"] ?? this._height* 0.5;
 		this._color = inherited["color"] ?? WFColors.magenta;
 		this._startTime = Date.now();
 		this._collisionGridCells = [];
 		this._collisionTestedAgainst = [];
+		this._useDraw = inherited["useDraw"] ?? true;
 		this._shape = inherited["shape"] ?? Utils.getShape(4);
 		this._isHover = false;
 		this._layer = inherited["layer"];
 		this._clickable = inherited["clickable"] ?? false;
+		this._onClick = inherited["onClick"] ?? function (){};
 		this._updateID = -1;
+		this._useParentSize = false;
+
+		this._borderWidth = inherited["borderWidth"] ?? 0;
+		this._borderColor = inherited["borderColor"] ?? WFColors.yellow;
+		this._paddingX = inherited["paddingX"] ?? 0;
+		this._paddingY = inherited["paddingY"] ?? 0;
+		this._borderRadius = inherited["borderRadius"] ?? 0;
+
+		this._useText = inherited["useText"] ?? false;
+		this._text = inherited["text"] ?? ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."];
+		this._font = inherited["font"] ?? "Arial";
+		this._fontSize = inherited["fontSize"] ?? 25;
+		this._linePadding = inherited["linePadding"] ?? 2;
+		this._textColor = inherited["textColor"] ?? WFColors.aqua;
+		this._textAlign = inherited["textAlign"] ?? "center";
+		this._textOutlineColor = inherited["textOutlineColor"] ?? WFColors.red;
+		this._textOutlineWidth = inherited["textOutlineWidth"] ?? 0;
+		this._textWrap = inherited["textWrap"] ?? true;
+		this._textSquish = inherited["textSquish"] ?? true;
+		this._multiLineDirty = true;
+		this._textPadding = inherited["textPadding"] ?? 10;
+		this._textLineJoin = inherited["textLineJoin"] ?? "round";
+		this._textMiterLimit = inherited["textMiterLimit"] ?? inherited["fontSize"] ?? 25;
+
+		this._useImage = inherited["useImage"] ?? false;
+		this._imageSrc = inherited["imageSrc"] ?? "";
+		this._imageWidth = inherited["imageWidth"] ?? this.width;
+		this._imageHeight = inherited["imageHeight"] ?? this.height;
+		this._aspectRatio = inherited["aspectRatio"] ?? -1;
+		this._imagePaddingX = inherited["imagePaddingX"] ?? 0;
+		this._imagePaddingY = inherited["imagePaddingY"] ?? 0;
+		this._imageDirty = inherited["imageDirty"] ?? false;
+		this._image = inherited["image"] ?? { isReady: false, image: null };
+		this._fillImage = inherited["fillImage"] ?? false;
+		this.updateImageVariables();
 	}
 
 	// #region ================================================================
@@ -250,6 +451,7 @@ export class Entity
 	{
 		if (this.parent == null || parentalOverride)
 		{
+			//if (this.name == "mainMenuGrid") debugger;
 			this.update(dt);
 			this._collisionTestedAgainst = [];
 			const dirtyChildHandler = this._dirtyData;
@@ -281,7 +483,9 @@ export class Entity
 	_draw(ctx: CanvasRenderingContext2D): void
 	{
 		ctx.save();
-		this.draw(ctx);
+		if (this._useDraw) this.draw(ctx);
+		if (this._useImage) this.drawImage(ctx);
+		if (this._useText) this.drawText(ctx);
 		this._drawDebuging?.(ctx);
 		ctx.restore();
 	}
@@ -289,21 +493,20 @@ export class Entity
 	draw(ctx: CanvasRenderingContext2D): void
 	{
 		ctx.fillStyle = this._color.toString();
-		
-		this._getPath(ctx);
-		ctx.fill();
+		ctx.beginPath();
+		this._tracePath(ctx, this._verticies);
+		ctx.closePath();
+		ctx.fill("evenodd");
 	}
 
-	_getPath(ctx: CanvasRenderingContext2D)
+	_tracePath(ctx: CanvasRenderingContext2D, vertexArray: Point2D[])
 	{
-		ctx.beginPath();
-		for (let i = 0; i < this._verticies.length; i++)
+		for (let i = 0; i < vertexArray.length; i++)
 		{
-			const vert = ErrorManager.setIfExists(this._verticies[i], `wf_Entity.draw(): this._verticies[i] did not exist, setting vert`);
+			const vert = ErrorManager.setIfExists(vertexArray[i], `wf_Entity.draw(): this._verticies[i] did not exist, setting vert`);
 			if (i == 0) ctx.moveTo(vert.x, vert.y);
 			else ctx.lineTo(vert.x, vert.y);
 		}
-		ctx.closePath();
 	}
 
 	_drawDebuging(ctx: CanvasRenderingContext2D)
@@ -327,7 +530,7 @@ export class Entity
 		if (debug_EntityBoundingBox)
 		{
 			ctx.save();
-			this._getPath(ctx);
+			this._tracePath(ctx, this._verticies);
 			ctx.clip();
 			ctx.beginPath();
 			for (let i = 0; i < this.verticies.length; i++)
@@ -452,7 +655,15 @@ export class Entity
 	// #region ===========================================================
 
 	_updateWorldData(): void
-	{
+	{		
+		if(this._useParentSize)
+		{
+			if(this.parent != undefined)
+			{
+				this.width = this.parent.width;
+				this.height = this.parent.height;
+			}
+		}
 		this.updateWorldData();
 		this._setWorldRotation();
 		this._setWorldPosition();
@@ -495,10 +706,20 @@ export class Entity
 		{
 			const parent = this.parent;
 			const parentRotation = parent.worldRotation;
-			outRotation = parentRotation;
+			outRotation += parentRotation;
 		}
 
 		this.worldRotation = outRotation;
+	}
+
+	shapeArrayToWorldVetexArray(shapeArray: Point2D[]): Point2D[]
+	{
+		let outArray: Point2D[] = []
+		shapeArray.forEach(shapePoint => 
+		{
+			outArray.push(this.getWorldVertex(shapePoint));
+		});
+		return outArray;
 	}
 
 	getWorldVertex(vertexIn: Point2D): any
@@ -512,6 +733,10 @@ export class Entity
 		const outPoint = { x: outX, y: outY }
 		const maxRadiusCheck = Utils.getDistance(outPoint, { x: this._worldPositionX, y: this._worldPositionY });
 		if (maxRadiusCheck > this._maxRadius) this._maxRadius = maxRadiusCheck;
+		if (outX < this.minWorldX) this._minWorldX = outX;
+		if (outX > this.maxWorldX) this._maxWorldX = outX;
+		if (outY < this.minWorldY) this._minWorldY = outY;
+		if (outY > this.maxWorldY) this._maxWorldY = outY;
 		return outPoint;
 	}
 
@@ -520,6 +745,11 @@ export class Entity
 		let verticies: any[] = [null, null, null, null];
 		const normals = [];
 		this._maxRadius = 0;
+
+		this._minWorldX = Infinity;
+		this._maxWorldX = -Infinity;
+		this._minWorldY = Infinity;
+		this._maxWorldY = -Infinity;
 
 		for (let i = 0; i < this._shape.length; i++)
 		{			
@@ -567,10 +797,15 @@ export class Entity
 		this._entityReference[entity.id] = entity;
 	}
 
-	public setParent(entity: Entity): void
+	public setParent(entity: Entity, useSize: boolean = false): void
 	{
 		this._parent = entity;
 		entity.addReference(this);
+		if (useSize)
+		{
+			this._useParentSize = true; 
+		}
+		this._dirtyData = true;
 	}
 
 	// #endregion ==============| Entity Reference |=========================
@@ -584,8 +819,162 @@ export class Entity
 		this._isHover = Utils.isInsidePolygon(this, worldCoords);
 	}
 
-	onClicked(worldCoords: Point2D, coords: MouseEvent, data: Record<string, any> = {}) { }
+	onClicked(worldCoords: Point2D, coords: MouseEvent, data: Record<string, any> = {})
+	{
+		this._onClick(worldCoords, coords, data);
+	}
 
 	// #endregion ==============| Click Tests |=========================
 
+	// #region =====================================================
+	// #region =================| UI Text |=========================
+	// #region =====================================================
+
+	drawText(ctx: CanvasRenderingContext2D)
+	{
+		if (!Array.isArray(this._text)) this._text = [this._text];
+
+		ctx.textBaseline = "middle";
+		ctx.textAlign = this._textAlign;
+		ctx.font = `${this._fontSize}px ${this._font}`;
+		ctx.lineWidth = this._textOutlineWidth;
+		ctx.strokeStyle = this._textOutlineColor.toString();
+		ctx.fillStyle = this._textColor.toString();
+		ctx.lineJoin = this._textLineJoin;
+		ctx.miterLimit = this._textMiterLimit;
+
+		let posX = 0;
+
+		switch (this._textAlign)
+		{
+			case "left":
+				posX = (-this.width * 0.5) + this._textPadding * 0.5 + this._borderWidth * 0.5;
+				break;
+			case "right":
+				posX = (this.width * 0.5) - this._textPadding * 0.5 - this._borderWidth * 0.5;
+				break;
+		}
+
+		if (this.textWrap && this.multiLineDirty)
+		{
+			this.testMultiLine(ctx);
+		}
+
+		ctx.save();
+		this._resetCamera(ctx);
+		ctx.translate(this._worldPositionX, this._worldPositionY);
+		ctx.rotate(Utils.getRadians(this._worldRotation));
+
+		if (this.textSquish)
+		{
+			const boxHeight = this.height - this.borderWidth - this.textPadding;
+			let renderHeight = this._text.length * (this.fontSize + this._linePadding) - this._linePadding;
+
+			if (renderHeight > boxHeight)
+			{
+				ctx.scale(1, boxHeight / renderHeight);
+			}
+		}
+
+		for (let i = 0; i < this._text.length; i++)
+		{
+			const posY = ((-this._text.length * 0.5 + i) * (this._fontSize + this._linePadding)) + this._fontSize * 0.5 + this._linePadding;
+			const text = ErrorManager.setIfExists(this._text[i], `wf_Entity.drawText(): this._text[i] did not exist, setting text`);
+			ctx.beginPath();
+			if (this._textOutlineWidth > 0) ctx.strokeText(text, posX, posY, this._width - this._textPadding - this.borderWidth);
+			ctx.fillText(text, posX, posY, this._width - this._textPadding - this.borderWidth);
+
+		}
+		ctx.restore();
+	} 
+
+	testMultiLine(ctx: CanvasRenderingContext2D)
+	{
+		this._text = [this._text.join(" ")];
+		const newLineArr = ErrorManager.setIfExists(this._text[0]?.split(" "), `wf_Entity.testMultiLine(): this._text[0].split(" ") did not exist, setting text`);
+		let stopper = Infinity;
+
+		let curLine = "";
+
+		for (let i = 0; i < stopper; i++)
+		{
+			if (newLineArr[0].includes("\n"))
+			{
+				const lineBroken = newLineArr.shift().split('\n');
+				this._text[i] = (curLine == "") ? lineBroken.shift() : curLine + " " + lineBroken.shift();
+				newLineArr.unshift(lineBroken.join("\n"));
+				curLine = "";
+			}
+			else if (ctx.measureText(curLine + newLineArr[0]).width < this._width - this._textPadding - this._borderWidth)
+			{
+				curLine += (curLine == "") ? newLineArr.shift() : " " + newLineArr.shift();
+				i--;
+			}
+			else if (ctx.measureText(newLineArr[0]).width > this._width - this._textPadding - this._borderWidth && curLine == "")
+			{
+				this._text[i] = newLineArr.shift();
+			}
+			else
+			{
+				this._text[i] = curLine;
+				curLine = "";
+			}
+			if (newLineArr.length == 0)
+			{
+				if (curLine != "") this._text[i + 1] = curLine;
+				stopper = -Infinity;
+			}
+		}
+		this._multiLineDirty = false;
+	}
+
+	// #endregion ==============| UI Text |=========================
+
+	// #region =====================================================
+	// #region =================| UI Image |=========================
+	// #region =====================================================
+
+	updateImageVariables()
+	{
+		if(this._imageSrc != null)
+		{
+			this._image = { isReady: false, image: new Image() };
+			this._image["image"].src = this._imageSrc;
+			this._image["image"].onload = () => 
+			{
+				this._image["isReady"] = true;
+			};
+			this._imageDirty = true;
+		}
+	}
+
+	drawImage(ctx: CanvasRenderingContext2D)
+	{
+		if (this._imageDirty) this.calcRatio();
+
+		ctx.save();
+		this._resetCamera(ctx);
+		ctx.translate(this._worldPositionX, this._worldPositionY);
+		ctx.rotate(Utils.getRadians(this._worldRotation));
+
+		const drawWidth = (this._fillImage) ? this._width - this.imagePaddingX - this._borderWidth : this._imageWidth;
+		const drawHeight = (this._fillImage) ? this._height - this._imagePaddingY - this._borderWidth : this._imageHeight;
+
+		if (this._image["isReady"]) ctx.drawImage(this._image["image"], -drawWidth * 0.5, -drawHeight * 0.5, drawWidth, drawHeight);
+		ctx.restore();
+	}
+
+	calcRatio()
+	{
+		const paddedWidth = this._width - this._imagePaddingX - this._borderWidth;
+		const paddedHeight = this._height - this._imagePaddingY - this._borderWidth;
+		const isWidthSmaller = paddedWidth < paddedHeight;
+
+		const aspectRatio = (this._aspectRatio > 1) ? 1 / this._aspectRatio : this._aspectRatio;
+		this._imageHeight = (isWidthSmaller) ? paddedWidth * aspectRatio : paddedHeight;
+		this._imageWidth = (isWidthSmaller) ? paddedWidth : paddedHeight * aspectRatio;
+		this._imageDirty = false;
+	}
+
+	// #endregion ==============| UI Image |=========================
 }
