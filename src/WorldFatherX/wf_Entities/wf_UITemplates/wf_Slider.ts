@@ -6,7 +6,7 @@ export class Slider extends StatusBar
 	override onSetup(): void
 	{
 		super.onSetup();
-		this.clickable = true;
+		this.useClick = true;
 		this.Scene.clickableObjects[this.name] = this;
 	}
 

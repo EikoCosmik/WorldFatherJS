@@ -13,6 +13,7 @@ export declare class Utils {
     static getDistance(pointOne: Point2D, pointTwo: Point2D): number;
     static toDecimal(inputNum: number, inputBase: number): number;
     static getShape(points: number, fitToFace?: boolean): Point2D[];
+    static getShapeFromSVG(filePath: string): Promise<Record<number, Point2D[]>>;
     static forceMod(number: number, mod: number): number;
     static rotatePoint(x: number, y: number, angle: number, centerX?: number, centerY?: number): [number, number];
     static mulberry32(seed?: number): () => number;
@@ -22,5 +23,6 @@ export declare class Utils {
     static getRandomChance(decimalChance: number, randomIn?: number): boolean;
     static isOnEdge(x: number, y: number, x1: number, y1: number, x2: number, y2: number): boolean;
     static isInsidePolygon(polygon: Entity, coords: Point2D): boolean;
+    static isWithinBounds(minX: number, maxX: number, minY: number, maxY: number, shapeRadius: number, shapePosX: number, shapePosY: number): boolean;
 }
 //# sourceMappingURL=wf_Utils.d.ts.map

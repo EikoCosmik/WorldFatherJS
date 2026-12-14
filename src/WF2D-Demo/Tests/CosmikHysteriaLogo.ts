@@ -2,7 +2,7 @@ import { Scene } from "../../WorldFatherX/wf_Scenes/wf_Scene.js";
 import { Entity } from "../../WorldFatherX/wf_Entities/wf_Entity/wf_Entity.js";
 import { BackButton } from "../../WorldFatherX/wf_Entities/wf_InternalEntities/wf_BackButton.js";
 import { Point2D } from "../../WorldFatherX/wf_CustomTypes.js";
-import { WFColor } from "../../WorldFatherX/wf_Colors.js";
+import { WFColorUtils } from "../../WorldFatherX/wf_Colors.js";
 import { DrawTools } from "../../WorldFatherX/wf_DrawTools.js";
 import { DevEntity } from "../../WorldFatherX/wf_Entities/wf_InternalEntities/wf_DevEntity.js";
 
@@ -10,7 +10,7 @@ export class cosmikHysteriaLogo extends Scene
 {
 	override onSetup(): void
 	{		
-		this.addEntity(BackButton, { layer: "_topUI", targetScene: "Experiments" });	
+		this.addEntity(BackButton, { layer: "_topUI", targetScene: "TestScenes" });	
 		this.addEntity(DevEntity, { name: "DevEntity", useDraw: false });
 		this.addEntity(cosmikHysteria, { name: "cosmikHysteria", width: 250, height: 250});
 		this.importantObjects["cosmikHysteria"].setParent(this.importantObjects["DevEntity"]);
@@ -27,7 +27,7 @@ class cosmikHysteria extends Entity
 
 	override onSetup(): void
 	{
-		this.color = WFColor.getFromHex("0B03DF");
+		this.color = WFColorUtils.getFromHex("0B03DF");
 
 		this.shape = 
 		[
@@ -79,7 +79,7 @@ class cosmikHysteria extends Entity
 		this.hole1Verticies = this.shapeArrayToWorldVetexArray(this.hole1Shape);
 		this.hole2Verticies = this.shapeArrayToWorldVetexArray(this.hole2Shape);
 
-		this.gradient = DrawTools.getRadialGradient(this.WorldFather.context, this.worldPositionX, this.worldPositionY, 0, this.worldPositionX, this.worldPositionY, this.maxRadius, [{ color: this.color, percent: 0 }, { color: WFColor.getFromHex("4DDFFE"), percent: 1 }]);
+		this.gradient = DrawTools.getRadialGradient(this.WorldFather.context, this.worldPositionX, this.worldPositionY, 0, this.worldPositionX, this.worldPositionY, this.maxRadius, [{ color: this.color, percent: 0 }, { color: WFColorUtils.getFromHex("4DDFFE"), percent: 1 }]);
 	}
 
 	override draw(ctx: CanvasRenderingContext2D): void

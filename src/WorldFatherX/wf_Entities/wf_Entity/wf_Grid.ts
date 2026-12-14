@@ -4,14 +4,14 @@ import { WFColors, WFColor } from "../../wf_Colors.js";
 
 export class Grid extends Entity
 {
-	private _cellColor: WFColor;
-	get cellColor(): WFColor { return this._cellColor; }
+	private _gridCellColor: WFColor;
+	get gridCellColor(): WFColor { return this._gridCellColor; }
 
-	private _drawGrid: boolean;
-	get drawGrid(): boolean { return this._drawGrid; }
+	private _gridDrawGrid: boolean;
+	get gridDraw(): boolean { return this._gridDrawGrid; }
 
-	private _drawCells: boolean;
-	get drawCells(): boolean { return this._drawCells; }
+	private _gridDrawCells: boolean;
+	get gridDrawCells(): boolean { return this._gridDrawCells; }
 
 	private _gridCells: any[];
 	get gridCells(): any[] { return this._gridCells; }
@@ -22,8 +22,8 @@ export class Grid extends Entity
 	private _gridColumns: string[];
 	get gridColumns(): string[] { return this._gridColumns; }
 
-	private _padding: number;
-	get padding(): number { return this._padding; }
+	private _gridPadding: number;
+	get gridPadding(): number { return this._gridPadding; }
 
 	private _gridGap: number;
 	get gridGap(): number { return this._gridGap; }
@@ -32,13 +32,13 @@ export class Grid extends Entity
 	{
 		super(inherited);
 
-		this._cellColor = inherited["cellColor"] ?? WFColors.magenta;
-		this._drawGrid = inherited["drawGrid"] ?? false;
-		this._drawCells = inherited["drawCells"] ?? false;
+		this._gridCellColor = inherited["cellColor"] ?? WFColors.magenta;
+		this._gridDrawGrid = inherited["drawGrid"] ?? false;
+		this._gridDrawCells = inherited["drawCells"] ?? false;
 		this._gridCells = inherited["gridCells"] ?? [];
 		this._gridRows = inherited["gridRows"] ?? ["1fr", "1fr"];
 		this._gridColumns = inherited["gridColumns"] ?? ["1fr", "1fr"];
-		this._padding = inherited["padding"] ?? 0;
+		this._gridPadding = inherited["padding"] ?? 0;
 		this._gridGap = inherited["gridGap"] ?? 0;
 
 		this._updateWorldData()
@@ -46,7 +46,7 @@ export class Grid extends Entity
 
 	override draw(ctx: CanvasRenderingContext2D): void
 	{
-		if (this.drawGrid)
+		if (this._gridDrawGrid)
 		{
 			ctx.strokeStyle = this.color.toString();
 			ctx.beginPath();
@@ -55,7 +55,7 @@ export class Grid extends Entity
 			ctx.stroke();
 		}
 
-		if (this.drawCells)
+		if (this._gridDrawCells)
 		{
 			ctx.save();
 			this._resetCamera(ctx);
@@ -82,7 +82,7 @@ export class Grid extends Entity
 		let columnFractionalCount = 0;
 		let columnReserved = 0;
 
-		const reservedPadding = this.padding * 2;
+		const reservedPadding = this._gridPadding * 2;
 		const reservedHeightGap = this.gridGap * (this.gridRows.length - 1);
 		const reservedWidthGap = this.gridGap * (this.gridColumns.length - 1);
 		const actualHeight = (this.height - reservedHeightGap - reservedPadding);
@@ -118,7 +118,7 @@ export class Grid extends Entity
 		const columnFraction = (actualWidth - columnReserved) / columnFractionalCount;
 
 		const newGrid = [];
-		let rowsRunningYTotal = -this.height * 0.5 + this.padding;
+		let rowsRunningYTotal = -this.height * 0.5 + this.gridPadding;
 
 		for (let i = 0; i < this.gridRows.length; i++)
 		{
@@ -133,7 +133,7 @@ export class Grid extends Entity
 			let cellPositionY = rowsRunningYTotal + (rowHeight * 0.5);
 			rowsRunningYTotal += rowHeight + this.gridGap;
 
-			let columnsRunningXTotal = -this.width * 0.5 + this.padding;
+			let columnsRunningXTotal = -this.width * 0.5 + this.gridPadding;
 
 			for (let j = 0; j < this.gridColumns.length; j++)
 			{
@@ -158,7 +158,7 @@ export class Grid extends Entity
 				}
 				else
 				{
-					const newCell = new GridCell({ name: `GridCell${i}${j}`, engine: this.WorldFather, width: columnWidth, height: rowHeight, positionX: cellPositionX, positionY: cellPositionY, color: this.cellColor });
+					const newCell = new GridCell({ name: `GridCell${i}${j}`, engine: this.WorldFather, width: columnWidth, height: rowHeight, positionX: cellPositionX, positionY: cellPositionY, color: this.gridCellColor });
 					newCell.setParent(this);
 					newCell._initialise();
 					currentRow.push(newCell);

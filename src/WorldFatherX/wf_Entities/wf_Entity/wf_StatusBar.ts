@@ -6,41 +6,37 @@ import { Entity } from "./wf_Entity.js";
 
 export class StatusBar extends Entity
 {
-	//protected isInverted: boolean;
-	//protected isVerticle: boolean;
-	protected drawBackground: boolean;
-	protected backgroundColor: WFColor;
-	protected inversePercent: number;
-	protected value: number;
-	protected percent: number;
-	protected max: number;
-	protected min: number;
-	protected fillVertexArray: Point2D[];
+	protected _sbDrawBackground: boolean;
+	protected _sbBackgroundColor: WFColor;
+	protected _sbInversePercent: number;
+	protected _sbValue: number;
+	protected _sbPercent: number;
+	protected _sbMax: number;
+	protected _sbMin: number;
+	protected _sbFillVertexArray: Point2D[];
 	
 	constructor(inherited: Record<string, any> = {})
 	{
 		super(inherited);
 
-		//this.isInverted = inherited["isInverted"] ?? false;
-		//this.isVerticle = inherited["isVerticle"] ?? false;
-		this.drawBackground = inherited["drawBackground"] ?? true;
-		this.backgroundColor = inherited["backgroundColor"] ?? WFColors.lime;
-		this.inversePercent = inherited["inversePercent"] ?? 0;
-		this.value = inherited["value"] ?? 100;
-		this.percent = inherited["percent"] ?? 1;
-		this.max = inherited["max"] ?? 100;
-		this.min = inherited["min"] ?? 0;
-		this.fillVertexArray = [];
+		this._sbDrawBackground = inherited["drawBackground"] ?? true;
+		this._sbBackgroundColor = inherited["backgroundColor"] ?? WFColors.lime;
+		this._sbInversePercent = inherited["inversePercent"] ?? 0;
+		this._sbValue = inherited["value"] ?? 100;
+		this._sbPercent = inherited["percent"] ?? 1;
+		this._sbMax = inherited["max"] ?? 100;
+		this._sbMin = inherited["min"] ?? 0;
+		this._sbFillVertexArray = [];
 		this.setFillShapeArray();
 	}
 
 	override draw(ctx: CanvasRenderingContext2D): void
 	{
-		if (this.verticies.length != 4 || this.shape.length != 4 || this.fillVertexArray.length != 4) ErrorManager.throwError("Status Bar Error, Current setup only works for rectangles, override at your own risk.");
+		if (this.verticies.length != 4 || this.shape.length != 4 || this._sbFillVertexArray.length != 4) ErrorManager.throwError("Status Bar Error, Current setup only works for rectangles, override at your own risk.");
 
-		if(this.drawBackground)
+		if (this._sbDrawBackground)
 		{
-			ctx.fillStyle = this.backgroundColor.toString();
+			ctx.fillStyle = this._sbBackgroundColor.toString();
 			ctx.beginPath();
 			this._tracePath(ctx, this.verticies);
 			ctx.closePath();
@@ -48,7 +44,7 @@ export class StatusBar extends Entity
 		}
 
 		ctx.beginPath();
-		this._tracePath(ctx, this.fillVertexArray);
+		this._tracePath(ctx, this._sbFillVertexArray);
 		ctx.fillStyle = this.color.toString();
 		ctx.closePath();
 		ctx.fill();
@@ -61,9 +57,9 @@ export class StatusBar extends Entity
 
 	updateStat(inStat: any)
 	{
-		this.value = Utils.clamp(parseInt(inStat), this.min, this.max);
-		this.percent = this.value / this.max;
-		this.inversePercent = 1 - this.percent;
+		this._sbValue = Utils.clamp(parseInt(inStat), this._sbMin, this._sbMax);
+		this._sbPercent = this._sbValue / this._sbMax;
+		this._sbInversePercent = 1 - this._sbPercent;
 		this.setFillShapeArray();
 	}
 
@@ -85,11 +81,11 @@ export class StatusBar extends Entity
 		const fillShapeArray = 
 		[
 			{ x: minX, y: minY },
-			{ x: minX + ((maxX - minX) * this.percent), y: minY },
-			{ x: minX + ((maxX - minX) * this.percent), y: maxY },
+			{ x: minX + ((maxX - minX) * this._sbPercent), y: minY },
+				{ x: minX + ((maxX - minX) * this._sbPercent), y: maxY },
 			{ x: minX, y: maxY }
 		]
 
-		this.fillVertexArray = this.shapeArrayToWorldVetexArray(fillShapeArray);
+		this._sbFillVertexArray = this.shapeArrayToWorldVetexArray(fillShapeArray);
 	}
 }

@@ -8,7 +8,7 @@ export class Button extends Entity
 	{
 		super(inherited);
 		this.useText = inherited["useText"] ?? true;
-		this.clickable = inherited["clickable"] ?? true;
+		this.useClick = inherited["useClick"] ?? true;
 		this.color = inherited["color"] ?? WFColors.WorldFatherGrey;
 		this.borderColor = inherited["borderColor"] ?? WFColors.WorldFatherRed;
 		this.textColor = inherited["textColor"] ??  WFColors.white;

@@ -3,38 +3,38 @@ import { ErrorManager } from "../../wf_ErrorManager.js";
 import { Utils } from "../../wf_Utils.js";
 import { Entity } from "./wf_Entity.js";
 export class StatusBar extends Entity {
-    drawBackground;
-    backgroundColor;
-    inversePercent;
-    value;
-    percent;
-    max;
-    min;
-    fillVertexArray;
+    _sbDrawBackground;
+    _sbBackgroundColor;
+    _sbInversePercent;
+    _sbValue;
+    _sbPercent;
+    _sbMax;
+    _sbMin;
+    _sbFillVertexArray;
     constructor(inherited = {}) {
         super(inherited);
-        this.drawBackground = inherited["drawBackground"] ?? true;
-        this.backgroundColor = inherited["backgroundColor"] ?? WFColors.lime;
-        this.inversePercent = inherited["inversePercent"] ?? 0;
-        this.value = inherited["value"] ?? 100;
-        this.percent = inherited["percent"] ?? 1;
-        this.max = inherited["max"] ?? 100;
-        this.min = inherited["min"] ?? 0;
-        this.fillVertexArray = [];
+        this._sbDrawBackground = inherited["drawBackground"] ?? true;
+        this._sbBackgroundColor = inherited["backgroundColor"] ?? WFColors.lime;
+        this._sbInversePercent = inherited["inversePercent"] ?? 0;
+        this._sbValue = inherited["value"] ?? 100;
+        this._sbPercent = inherited["percent"] ?? 1;
+        this._sbMax = inherited["max"] ?? 100;
+        this._sbMin = inherited["min"] ?? 0;
+        this._sbFillVertexArray = [];
         this.setFillShapeArray();
     }
     draw(ctx) {
-        if (this.verticies.length != 4 || this.shape.length != 4 || this.fillVertexArray.length != 4)
+        if (this.verticies.length != 4 || this.shape.length != 4 || this._sbFillVertexArray.length != 4)
             ErrorManager.throwError("Status Bar Error, Current setup only works for rectangles, override at your own risk.");
-        if (this.drawBackground) {
-            ctx.fillStyle = this.backgroundColor.toString();
+        if (this._sbDrawBackground) {
+            ctx.fillStyle = this._sbBackgroundColor.toString();
             ctx.beginPath();
             this._tracePath(ctx, this.verticies);
             ctx.closePath();
             ctx.fill("evenodd");
         }
         ctx.beginPath();
-        this._tracePath(ctx, this.fillVertexArray);
+        this._tracePath(ctx, this._sbFillVertexArray);
         ctx.fillStyle = this.color.toString();
         ctx.closePath();
         ctx.fill();
@@ -43,9 +43,9 @@ export class StatusBar extends Entity {
         this.setFillShapeArray();
     }
     updateStat(inStat) {
-        this.value = Utils.clamp(parseInt(inStat), this.min, this.max);
-        this.percent = this.value / this.max;
-        this.inversePercent = 1 - this.percent;
+        this._sbValue = Utils.clamp(parseInt(inStat), this._sbMin, this._sbMax);
+        this._sbPercent = this._sbValue / this._sbMax;
+        this._sbInversePercent = 1 - this._sbPercent;
         this.setFillShapeArray();
     }
     setFillShapeArray() {
@@ -65,11 +65,11 @@ export class StatusBar extends Entity {
         });
         const fillShapeArray = [
             { x: minX, y: minY },
-            { x: minX + ((maxX - minX) * this.percent), y: minY },
-            { x: minX + ((maxX - minX) * this.percent), y: maxY },
+            { x: minX + ((maxX - minX) * this._sbPercent), y: minY },
+            { x: minX + ((maxX - minX) * this._sbPercent), y: maxY },
             { x: minX, y: maxY }
         ];
-        this.fillVertexArray = this.shapeArrayToWorldVetexArray(fillShapeArray);
+        this._sbFillVertexArray = this.shapeArrayToWorldVetexArray(fillShapeArray);
     }
 }
 //# sourceMappingURL=wf_StatusBar.js.map

@@ -91,6 +91,11 @@ export class WorldFather2D {
     _loopLastTime = 0;
     get loopLastTime() { return this._loopLastTime; }
     ;
+    _specialDebugDraws = [];
+    get specialDebugDraws() { return this._specialDebugDraws; }
+    ;
+    set specialDebugDraws(value) { this._specialDebugDraws = value; }
+    ;
     constructor(containerID, inherited = {}) {
         const iconFont = new FontFace("iconFont", "url(../src/WorldFatherX/wf_Internals/SymbolsNerdFontMono-Regular.ttf)");
         iconFont.load().then((loadedFont) => {
@@ -146,7 +151,7 @@ export class WorldFather2D {
             this._renderID = null;
         }
     }
-    addScene(name, scene, sceneOverrides = {}) {
+    addScene(scene, name, sceneOverrides = {}) {
         sceneOverrides["engine"] = this;
         const newScene = new scene(sceneOverrides);
         this._scenes[name] = newScene;
@@ -160,7 +165,11 @@ export class WorldFather2D {
     }
     createAndOrSwap(scene, name, sceneOverrides = {}) {
         if (this._scenes[name] == null)
-            this.addScene(name, scene, sceneOverrides);
+            this.addScene(scene, name, sceneOverrides);
+        this.swapScene(name);
+    }
+    createAndSwap(scene, name, sceneOverrides = {}) {
+        this.addScene(scene, name, sceneOverrides);
         this.swapScene(name);
     }
     swapToLastScene() {

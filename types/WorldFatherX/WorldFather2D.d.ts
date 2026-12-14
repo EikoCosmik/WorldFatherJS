@@ -61,12 +61,16 @@ export declare class WorldFather2D {
     get performanceData(): Record<string, number>;
     private _loopLastTime;
     get loopLastTime(): number;
+    private _specialDebugDraws;
+    get specialDebugDraws(): any[][];
+    set specialDebugDraws(value: any[][]);
     constructor(containerID: string, inherited?: Record<string, any>);
     start(): Promise<void>;
     stop(): void;
-    addScene(name: string, scene: typeof Scene, sceneOverrides?: Record<string, any>): void;
+    addScene(scene: typeof Scene, name: string, sceneOverrides?: Record<string, any>): void;
     swapScene(name: string): void;
     createAndOrSwap(scene: typeof Scene, name: string, sceneOverrides?: Record<string, any>): void;
+    createAndSwap(scene: typeof Scene, name: string, sceneOverrides?: Record<string, any>): void;
     swapToLastScene(): void;
     addCamera(name: string, overrides?: Record<string, any>): void;
     swapCamera(name: string): void;

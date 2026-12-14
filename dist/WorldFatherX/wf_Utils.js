@@ -72,6 +72,69 @@ export class Utils {
         }
         return outShape;
     }
+    static async getShapeFromSVG(filePath) {
+        const response = await fetch(filePath);
+        const text = ErrorManager.setIfExists(await response.text(), `wf_Utils.getShapeFromSVG(): content.match(regexExp) did not exist, setting array`);
+        const content = text.match(/<path.*?d="(.*?)"/ms)[1];
+        const asArray = content.split(" ");
+        let outShapes = {};
+        let currentShape = -1;
+        let currentCommand = "M";
+        let lastPoint = { x: 0, y: 0 };
+        let current_C = [];
+        let current_c = [];
+        asArray.forEach((element) => {
+            if (element.length == 1) {
+                currentCommand = element;
+                switch (element) {
+                    case "m":
+                    case "M":
+                        currentShape += 1;
+                        outShapes[currentShape] = [];
+                        break;
+                }
+            }
+            else {
+                const digit1 = parseFloat(ErrorManager.setIfExists(element.match(/(.*?),/), `wf_Utils.getShapeFromSVG(): element.match(/(.*?),/) did not exist, setting array`)[1]);
+                const digit2 = parseFloat(ErrorManager.setIfExists(element.match(/,(.*)/), `wf_Utils.getShapeFromSVG(): element.match(/,(.*)/) did not exist, setting array`)[1]);
+                const newPoint = { x: digit1, y: digit2 };
+                switch (currentCommand) {
+                    case "m":
+                    case "l":
+                        newPoint.x += lastPoint.x;
+                        newPoint.y += lastPoint.y;
+                        outShapes[currentShape]?.push(newPoint);
+                        break;
+                    case "M":
+                    case "L":
+                        outShapes[currentShape]?.push(newPoint);
+                        break;
+                    case "C":
+                        if (current_C.length == 2) {
+                            outShapes[currentShape]?.push(newPoint);
+                            current_C = [];
+                        }
+                        else {
+                            current_C.push(newPoint);
+                        }
+                        break;
+                    case "c":
+                        newPoint.x += lastPoint.x;
+                        newPoint.y += lastPoint.y;
+                        if (current_c.length == 2) {
+                            outShapes[currentShape]?.push(newPoint);
+                            current_c = [];
+                        }
+                        else {
+                            current_c.push(newPoint);
+                        }
+                        break;
+                }
+                lastPoint = newPoint;
+            }
+        });
+        return outShapes;
+    }
     static forceMod(number, mod) {
         return ((number % mod) + mod) % mod;
     }
@@ -138,6 +201,11 @@ export class Utils {
                 inside = !inside;
         }
         return inside;
+    }
+    static isWithinBounds(minX, maxX, minY, maxY, shapeRadius, shapePosX, shapePosY) {
+        if (shapePosX < minX - shapeRadius || shapePosX > maxX + shapeRadius || shapePosY < minY - shapeRadius || shapePosY > maxY + shapeRadius)
+            return false;
+        return true;
     }
 }
 //# sourceMappingURL=wf_Utils.js.map

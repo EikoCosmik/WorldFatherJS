@@ -8,7 +8,7 @@ export class solarSystem extends Scene
 {
 	override onSetup(): void
 	{		
-		this.addEntity(BackButton, { layer: "_topUI", targetScene: "Experiments" });	
+		this.addEntity(BackButton, { layer: "_topUI", targetScene: "TestScenes" });	
 
 		this.addEntity(sun, { width: 50, height: 50, color: new WFColor({ r: 255, g: Utils.getRandomIntegerInclusive(75, 175), b: 0 }) } );
 

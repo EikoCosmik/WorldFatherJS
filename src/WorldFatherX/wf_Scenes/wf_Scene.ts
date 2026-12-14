@@ -75,7 +75,7 @@ export class Scene
 				const entity = ErrorManager.setIfExists(layer[i], `wf_Scene._update(): layer[i] did not exist, setting const entity`);
 				entity._update(dt);
 				if (!entity._isLive) this.removeEntity(i, layer, entity);
-				else if (entity.usingCollision != null && entity.usingCollision) this._WorldFather.updateCollisionGrid(entity, this._collisionGrid);
+				else if (entity.useCollision != null && entity.useCollision) this._WorldFather.updateCollisionGrid(entity, this._collisionGrid);
 			};
 		});
 
@@ -197,6 +197,27 @@ export class Scene
 			ctx.arc(0, 0, 25, 0, 2 * Math.PI);
 			ctx.fill();
 		}
+
+		if (this.WorldFather.specialDebugDraws.length > 0)
+		{
+			ctx.fillStyle = "red";
+			ctx.strokeStyle = "red";
+			this.WorldFather.specialDebugDraws.forEach(drawEvent =>
+			{
+				switch (drawEvent[0])
+				{
+					case "arc":
+						ctx.beginPath();
+						ctx.arc(drawEvent[1], drawEvent[2], drawEvent[3], drawEvent[4], drawEvent[5]);
+						ctx.stroke();
+						break;
+				}
+			});
+			this.WorldFather.specialDebugDraws = [];
+		}
+
+
+
 	}
 	
 	onDraw(ctx: CanvasRenderingContext2D): void { }
@@ -225,7 +246,7 @@ export class Scene
 		this._layers[entityOverrides["layer"] ?? "default"]?.unshift(newEntity);
 
 		if (entityOverrides["name"] != null) this._importantObjects[entityOverrides["name"]] = newEntity;
-		if (entityOverrides["clickable"] != null) this._clickableObjects[entityOverrides["name"]] = newEntity;
+		if (entityOverrides["useClick"] != null) this._clickableObjects[entityOverrides["name"]] = newEntity;
 
 		newEntity._initialise();
 	}

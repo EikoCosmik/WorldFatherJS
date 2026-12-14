@@ -13,7 +13,7 @@ export class testScene extends Scene {
         this.addEntity(collisionObj, { positionY: this._center.y + 150, positionX: this._center.x + 300, color: WFColors.cyan });
         this.addEntity(collisionObj, { positionY: this._center.y + 300, positionX: this._center.x + 150, color: WFColors.azure });
         this.addEntity(collisionObj, { positionY: this._center.y + 150, positionX: this._center.x - 300, color: WFColors.magenta });
-        this.addEntity(clickObj, { clickable: true, positionY: this._center.y + 300, positionX: this._center.x - 150, color: WFColors.purple, name: "clickableTest" });
+        this.addEntity(clickObj, { useClick: true, positionY: this._center.y + 300, positionX: this._center.x - 150, color: WFColors.purple, name: "clickableTest" });
         this.addEntity(collisionObj, { positionY: this._center.y + 300, positionX: this._center.x, color: WFColors.blue, name: "deathTest" });
         this.addEntity(childMoveTest, { positionY: this._center.y - 300, positionX: this._center.x, color: WFColors.yellow, name: "childMoveTest" });
         this.addEntity(parentObject, { positionY: this._center.y, positionX: this._center.x + 300, color: WFColors.aqua, name: "parentTest" });
@@ -57,7 +57,7 @@ class collisionObj extends Entity {
     onSetup() {
         this.originalColor = this.color;
         this.invertedColor = WFColorUtils.hueRotate(this.color, 180);
-        this.usingCollision = true;
+        this.useCollision = true;
     }
     update(dt) {
         this.isColliding = false;

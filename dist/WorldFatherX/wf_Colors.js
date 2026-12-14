@@ -20,14 +20,6 @@ export class WFColor {
         const clamped = Utils.clamp(num, 0, 255);
         return clamped.toString(16).padStart(2, '0');
     }
-    static getFromHex(hexString) {
-        const splitString = hexString.match(/#?(.{2})/g);
-        if (splitString != null && splitString[1] != null && splitString[2] != null) {
-            const newColor = new WFColor({ r: parseInt(splitString[0], 16), g: parseInt(splitString[1], 16), b: parseInt(splitString[2], 16) });
-            return newColor;
-        }
-        return WFColors.magenta;
-    }
 }
 export class WFColors {
     static red = new WFColor({ r: 255, g: 0, b: 0 });
@@ -48,6 +40,14 @@ export class WFColors {
     static black = new WFColor({ r: 0, g: 0, b: 0 });
 }
 export class WFColorUtils {
+    static getFromHex(hexString) {
+        const splitString = hexString.match(/#?(.{2})/g);
+        if (splitString != null && splitString[1] != null && splitString[2] != null) {
+            const newColor = new WFColor({ r: parseInt(splitString[0], 16), g: parseInt(splitString[1], 16), b: parseInt(splitString[2], 16) });
+            return newColor;
+        }
+        return WFColors.magenta;
+    }
     static hueRotate(color, degrees) {
         let hsla = this.wfColorToHsla(color);
         hsla.h = Utils.forceMod(hsla.h + degrees, 360);

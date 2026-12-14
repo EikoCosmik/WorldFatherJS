@@ -95,6 +95,10 @@ export class WorldFather2D
 	private _loopLastTime: number = 0;
 	get loopLastTime(): number { return this._loopLastTime };
 
+	private _specialDebugDraws: any[][] = [];
+	get specialDebugDraws(): any[][] { return this._specialDebugDraws };
+	set specialDebugDraws(value: any[][]) { this._specialDebugDraws = value };
+
 	//private _standardFrameMS: number = (1/60)*1000;
 
 	constructor(containerID: string, inherited: Record<string, any> = {})
@@ -192,7 +196,7 @@ export class WorldFather2D
 	// #region =================| Scene Controls |=========================
 	// #region ============================================================
 
-	addScene(name: string, scene: typeof Scene, sceneOverrides: Record<string, any> = {})
+	addScene(scene: typeof Scene, name: string, sceneOverrides: Record<string, any> = {})
 	{
 		sceneOverrides["engine"] = this;
 		const newScene = new scene(sceneOverrides);
@@ -210,7 +214,13 @@ export class WorldFather2D
 
 	createAndOrSwap(scene: typeof Scene, name: string, sceneOverrides: Record<string, any> = {})
 	{
-		if (this._scenes[name] == null) this.addScene(name, scene, sceneOverrides);
+		if (this._scenes[name] == null) this.addScene(scene, name, sceneOverrides);
+		this.swapScene(name);
+	}
+
+	createAndSwap(scene: typeof Scene, name: string, sceneOverrides: Record<string, any> = {})
+	{
+		this.addScene(scene, name, sceneOverrides);
 		this.swapScene(name);
 	}
 

@@ -11,12 +11,12 @@ export class BackButton extends Entity
 	{
 		super(inherited);
 		this.useText = true;
-		this.clickable = true;
+		this.useClick = true;
 		this.width = 60;
 		this.height = 60;
 		this.positionX = -this.WorldFather.halfScreenWidth + this.halfWidth;
 		this.positionY = -this.WorldFather.halfScreenHeight + this.halfHeight;
-		this.font = "iconFont";
+		this.textFont = "iconFont";
 		this.text = [""]
 		this.color = WFColors.WorldFatherGrey;
 		this.borderColor = WFColors.WorldFatherRed;

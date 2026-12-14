@@ -5,7 +5,7 @@ import { Utils } from "../../WorldFatherX/wf_Utils.js";
 import { BackButton } from "../../WorldFatherX/wf_Entities/wf_InternalEntities/wf_BackButton.js";
 export class solarSystem extends Scene {
     onSetup() {
-        this.addEntity(BackButton, { layer: "_topUI", targetScene: "Experiments" });
+        this.addEntity(BackButton, { layer: "_topUI", targetScene: "testScenes" });
         this.addEntity(sun, { width: 50, height: 50, color: new WFColor({ r: 255, g: Utils.getRandomIntegerInclusive(75, 175), b: 0 }) });
         const planetCount = 10;
         for (let i = 0; i < planetCount; i++) {

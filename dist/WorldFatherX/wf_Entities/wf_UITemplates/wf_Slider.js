@@ -3,7 +3,7 @@ import { StatusBar } from "../wf_Entity/wf_StatusBar.js";
 export class Slider extends StatusBar {
     onSetup() {
         super.onSetup();
-        this.clickable = true;
+        this.useClick = true;
         this.Scene.clickableObjects[this.name] = this;
     }
     update(dt) {

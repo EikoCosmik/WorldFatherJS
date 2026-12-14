@@ -25,7 +25,7 @@ class collidedObject extends Entity
 	{
 		this.originalColor = this.color;
 		this.invertedColor = WFColorUtils.hueRotate(this.color, 180);
-		this.usingCollision = true;
+		this.useCollision = true;
 	}
 
 	override update(dt: number): void

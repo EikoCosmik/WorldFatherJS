@@ -7,7 +7,6 @@ export class Utils
 	static readonly maxRadians = 2 * Math.PI;
 	static readonly Tau = 2 * Math.PI;
 	static readonly random = this.mulberry32();
-	//this.Drawers = new Drawers(wf);
 
 	// Math-Likes
 
@@ -107,6 +106,95 @@ export class Utils
 		return outShape;
 	}
 
+	static async getShapeFromSVG(filePath: string)
+	{
+		const response = await fetch(filePath);
+		const text = ErrorManager.setIfExists(await response.text(), `wf_Utils.getShapeFromSVG(): content.match(regexExp) did not exist, setting array`);
+		const content = text.match(/<path.*?d="(.*?)"/ms)[1];
+		const asArray = content.split(" ");
+		let outShapes: Record<number, Point2D[]> = { };
+		
+		let currentShape = -1;
+		let currentCommand = "M";
+		let lastPoint = { x: 0, y: 0 };
+		let current_C = [];
+		let current_c = [];
+
+		asArray.forEach((element: string) =>
+		{
+			if (element.length == 1)
+			{
+				currentCommand = element;
+				switch (element)
+				{
+					case "m":
+					case "M":
+						currentShape += 1;
+						outShapes[currentShape] = [];
+						break;
+				}
+			}
+			else
+			{
+				const digit1 = parseFloat(ErrorManager.setIfExists(element.match(/(.*?),/), `wf_Utils.getShapeFromSVG(): element.match(/(.*?),/) did not exist, setting array`)[1]);
+				const digit2 = parseFloat(ErrorManager.setIfExists(element.match(/,(.*)/), `wf_Utils.getShapeFromSVG(): element.match(/,(.*)/) did not exist, setting array`)[1]);
+				const newPoint = { x: digit1, y: digit2 };
+
+				switch (currentCommand)
+				{
+					case "m":
+					case "l":
+						newPoint.x += lastPoint.x;
+						newPoint.y += lastPoint.y;
+						outShapes[currentShape]?.push(newPoint);
+						break;
+					case "M":
+					case "L":
+						outShapes[currentShape]?.push(newPoint);
+						break;
+					case "C":
+						if (current_C.length == 2)
+						{
+							// current_C[0] == Control point 1;
+							// current_C[1] == Control point 2;
+							// current_C[2] == End Point though not added to array as is newPoint;
+							// whatever was before is the start;
+							// currently skipping to current_C[3], will return;
+							outShapes[currentShape]?.push(newPoint);
+							current_C = [];
+						}
+						else
+						{
+							current_C.push(newPoint);
+						}
+						break;
+					case "c":
+						newPoint.x += lastPoint.x;
+						newPoint.y += lastPoint.y;
+
+						if (current_c.length == 2)
+						{
+							// current_C[0] == Control point 1;
+							// current_C[1] == Control point 2;
+							// current_C[2] == End Point though not added to array as is newPoint;
+							// whatever was before is the start;
+							// currently skipping to current_C[3], will return;
+							outShapes[currentShape]?.push(newPoint);
+							current_c = [];
+						}
+						else
+						{
+							current_c.push(newPoint);
+						}
+						break;
+				}
+
+				lastPoint = newPoint;
+			}
+		});
+		return outShapes;
+	}
+
 	static forceMod(number: number, mod: number)
 	{
 		return ((number % mod) + mod) % mod;
@@ -120,33 +208,6 @@ export class Utils
 		const newY: number = ((x - centerX) * sin) + ((y - centerY) * cos) + centerY;
 		return [newX, newY];
 	}
-
-	
-
-	
-	// static getDegrees(radians)
-	// {
-	// 	return radians * (180 / Math.PI);
-	// }
-
-
-
-
-
-	// getAngleBetweenPoints(dx, dy)
-	// {
-	// 	return Math.atan2(dy, dx);
-	// }
-
-	// forceMod(n, m)
-	// {
-	// 	return ((n % m) + m) % m;
-	// }
-
-	// clamp(x, min, max)
-	// {
-	// 	return Math.max(min, Math.min(max, x));
-	// }
 
 	// // Randomness
 
@@ -186,75 +247,7 @@ export class Utils
 		return randomIn <= decimalChance;
 	}
 
-	// // Shape Helpers
-
-	// rotatePoint(x, y, angle, centerX = 0, centerY = 0)
-	// {
-	// 	const cos = Math.cos(this.getRadians(angle));
-	// 	const sin = Math.sin(this.getRadians(angle));
-	// 	const newX = ((x - centerX) * cos) - ((y - centerY) * sin) + centerX;
-	// 	const newY = ((x - centerX) * sin) + ((y - centerY) * cos) + centerY;
-	// 	return [newX, newY];
-	// }
-
-	// getLocalOfFrom(ofObj, fromObj)
-	// {
-	// 	let localX = ofObj.globalPositionX;
-	// 	let localY = ofObj.globalPositionY;
-
-	// 	localX -= fromObj.globalPositionX;
-	// 	localY -= fromObj.globalPositionY;
-
-	// 	[localX, localY] = this.rotatePoint(localX, localY, this.getRadians(-fromObj.globalRotation));
-
-	// 	return [localX, localY]
-	// }
-
-	// getPointsOnEllipsis(ellipse, segments)
-	// {
-	// 	const pts = [];
-
-	// 	const cosR = Math.cos(getRadians(ellipse.rotation));
-	// 	const sinR = Math.sin(getRadians(ellipse.rotation));
-
-	// 	for (let i = 0; i < segments; i++) {
-	// 		const t = (i / segments) * Math.PI * 2;
-
-	// 		let x = (ellipse.width * 0.5) * Math.cos(t);
-	// 		let y = (ellipse.height * 0.5) * Math.sin(t);
-
-	// 		const rx = x * cosR - y * sinR;
-	// 		const ry = x * sinR + y * cosR;
-
-	// 		pts.push([rx, ry]);
-	// 	}
-
-	// 	return pts;
-	// }
-
-	// getRelativePosition(objectX, objectY, objectRotation, targetX, targetY)
-	// {
-	// 	const dx = targetX - objectX;
-	// 	const dy = targetY - objectY;
-	// 	const distance = Math.sqrt(dx * dx + dy * dy);
-	// 	const angle = getAngleBetweenPoints(dx, dy);
-	// 	return [objectX + Math.cos(getRadians(objectRotation) - angle) * distance, objectY + Math.sin(getRadians(objectRotation) - angle) * distance];
-	// }
-
-	// // Draw Helpers
-
-	// // Value Checkers
-
-	// isValid(value, name)
-	// {
-	// 	if (value != null) return true;
-	// 	return false;
-	// }
-
-	// isWithinRange(value, min, max)
-	// {
-	// 	return (value <= max && value >= min);
-	// }
+	// detection Helpers
 
 	static isOnEdge(x: number, y: number, x1: number, y1: number, x2: number, y2: number)
 	{
@@ -295,5 +288,11 @@ export class Utils
 		}
 		
 		return inside;
+	}
+
+	static isWithinBounds(minX: number, maxX: number, minY: number, maxY: number, shapeRadius: number, shapePosX: number, shapePosY: number): boolean
+	{
+		if(shapePosX < minX - shapeRadius || shapePosX > maxX + shapeRadius || shapePosY < minY - shapeRadius || shapePosY > maxY + shapeRadius) return false;
+		return true;
 	}
 }

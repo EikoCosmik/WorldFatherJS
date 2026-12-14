@@ -35,6 +35,8 @@
     "composite": true,
     // ==========| Output Formatting |==========
     "noErrorTruncation": true,
+
+    "types": ["node"]
   },
   "include": [
     "./src/**/*"

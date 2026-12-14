@@ -5,9 +5,6 @@ export declare class demoScreen extends Scene {
 export declare class TestScenes extends Scene {
     onSetup(): void;
 }
-export declare class Experiments extends Scene {
-    onSetup(): void;
-}
 export declare class Demos extends Scene {
     onSetup(): void;
 }

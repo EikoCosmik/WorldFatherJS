@@ -20,11 +20,12 @@ export const debug_sceneCenterRings: boolean = false;
 export const debug_sceneCenter: boolean = false;
 
 // =====| Entity |=====
-export const debug_EntityDirection: boolean = false;
-export const debug_EntityVerticies: boolean = false;
-export const debug_EntityBoundingBox: boolean = false;
-export const debug_EntityNormals: boolean = false;
-export const debug_EntityCircumscribeRadius: boolean = false;
+const toggleAllEntitySwitches = false;
+export const debug_EntityDirection: boolean = true && toggleAllEntitySwitches;
+export const debug_EntityVerticies: boolean = true && toggleAllEntitySwitches;
+export const debug_EntityBoundingBox: boolean = true && toggleAllEntitySwitches;
+export const debug_EntityNormals: boolean = true && toggleAllEntitySwitches;
+export const debug_EntityCircumscribeRadius: boolean = true && toggleAllEntitySwitches;
 
 // =====| Performance |=====
 export const debug_logPerformance: boolean = false; 
