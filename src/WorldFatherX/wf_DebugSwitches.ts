@@ -22,12 +22,10 @@ export const debug_sceneCenter: boolean = false;
 // =====| Entity |=====
 const toggleAllEntitySwitches = false;
 export const debug_EntityDirection: boolean = true && toggleAllEntitySwitches;
-export const debug_EntityVerticies: boolean = true && toggleAllEntitySwitches;
+export const debug_EntityVerticies: boolean = false && toggleAllEntitySwitches;
 export const debug_EntityBoundingBox: boolean = true && toggleAllEntitySwitches;
-export const debug_EntityNormals: boolean = true && toggleAllEntitySwitches;
+export const debug_EntityNormals: boolean = false && toggleAllEntitySwitches;
 export const debug_EntityCircumscribeRadius: boolean = true && toggleAllEntitySwitches;
 
 // =====| Performance |=====
-export const debug_logPerformance: boolean = false; 
-export const debug_WorldFatherTestCollisionGrid: boolean = true && debug_logPerformance;
-export const debug_WorldFatherTimeStep: boolean = true && debug_logPerformance;
+export const debug_renderPerformanceData: boolean = true;

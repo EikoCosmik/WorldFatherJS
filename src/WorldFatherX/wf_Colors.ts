@@ -17,7 +17,8 @@ export class WFColor
 
 	public toString(): string
 	{
-		return `#${this.cleanNumber(this.r)}${this.cleanNumber(this.g)}${this.cleanNumber(this.b)}${this.cleanNumber(this.a)}`;
+		const string = `#${this.cleanNumber(this.r)}${this.cleanNumber(this.g)}${this.cleanNumber(this.b)}${this.cleanNumber(this.a)}`;
+		return string;
 	}
 
 	public invertString(): string
@@ -26,9 +27,8 @@ export class WFColor
 	}
 
 	private cleanNumber(num: number): string
-	{
-		const clamped = Utils.clamp(num, 0, 255);
-		return clamped.toString(16).padStart(2, '0');
+	{		
+		return Math.trunc(Utils.clamp(num, 0, 255)).toString(16).padStart(2, '0');;
 	}
 }
 

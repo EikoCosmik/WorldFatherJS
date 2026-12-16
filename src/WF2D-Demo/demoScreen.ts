@@ -14,6 +14,7 @@ import { statusBars } from "./Tests/statusBars.js";
 import { gridScene } from "./Tests/gridScene.js";
 import { svgImport } from "./Tests/svgImport.js";
 import { AsteroidsMenuScene } from "./Demos/Asteroids.js";
+import { saveLoad } from "./Tests/saveLoad.js";
 
 export class demoScreen extends Scene
 {
@@ -72,8 +73,8 @@ export class TestScenes extends Scene
 		this.addEntity(Button, { name: "XXXXX20", borderColor: defaultBorderColor, text: ["Cosmik Hysteria Logo"], onClick: (worldCoords: Point2D, coords: MouseEvent, data: Record<string, any> = {}) => { if (data["type"] == "up") this.WorldFather.createAndOrSwap(cosmikHysteriaLogo, "Examples_cosmikHysteriaLogo"); } });
 		this.importantObjects["XXXXX20"].setParent(this.importantObjects["menu"].getCellReference(2, 0), true);
 		
-		// this.addEntity(Button, { name: "XXXXX21", borderColor: defaultBorderColor, text: ["XXXXX21"] });
-		// this.importantObjects["XXXXX21"].setParent(this.importantObjects["menu"].getCellReference(2, 1), true);
+		this.addEntity(Button, { name: "XXXXX21", borderColor: defaultBorderColor, text: ["saveLoad"], onClick: (worldCoords: Point2D, coords: MouseEvent, data: Record<string, any> = {}) => { if (data["type"] == "up") this.WorldFather.createAndOrSwap(saveLoad, "saveLoad"); } });
+		this.importantObjects["XXXXX21"].setParent(this.importantObjects["menu"].getCellReference(2, 1), true);
 
 		// this.addEntity(Button, { name: "XXXXX22", borderColor: defaultBorderColor, text: ["XXXXX22"] });
 		// this.importantObjects["XXXXX22"].setParent(this.importantObjects["menu"].getCellReference(2, 2), true);

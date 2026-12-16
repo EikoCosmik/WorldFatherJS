@@ -1,8 +1,10 @@
 import { Scene } from "./wf_Scenes/wf_Scene.js";
 import { ErrorManager } from "./wf_ErrorManager.js";
+import { performaceData } from "./wf_CustomTypes.js";
 import { CameraEntity } from "./wf_Entities/wf_InternalEntities/wf_Camera.js";
-import { debug_drawCamera, debug_collisionCells, debug_WorldFatherTestCollisionGrid, debug_logPerformance, debug_WorldFatherTimeStep } from "./wf_DebugSwitches.js";
+import { debug_drawCamera, debug_collisionCells, debug_renderPerformanceData } from "./wf_DebugSwitches.js";
 import { Utils } from "./wf_Utils.js";
+import { WFColor } from "./wf_Colors.js";
 export class WorldFather2D {
     _renderID = null;
     get renderID() { return this._renderID; }
@@ -34,8 +36,14 @@ export class WorldFather2D {
     _canvas;
     get canvas() { return this._canvas; }
     ;
+    _bufferCanvas;
+    get bufferCanvas() { return this._bufferCanvas; }
+    ;
     _context;
     get context() { return this._context; }
+    ;
+    _bufferContext;
+    get bufferContext() { return this._bufferContext; }
     ;
     _screenWidth;
     get screenWidth() { return this._screenWidth; }
@@ -82,14 +90,34 @@ export class WorldFather2D {
     _cellsForDebug;
     get cellsForDebug() { return this._cellsForDebug; }
     ;
-    _performanceLogData = {};
-    get performanceLogData() { return this._performanceLogData; }
-    ;
-    _performanceData = {};
+    _performanceData = {
+        "fps": new performaceData({ "name": "fps", "units": "f/s", "fixed": 0 }),
+        "dt": new performaceData({ "name": "dt", "units": "s" }),
+        "dt_ms": new performaceData({ "name": "dt_ms", "units": "ms" }),
+        "update": new performaceData({ "name": "update", "units": "ms" }),
+        "update_fps": new performaceData({ "name": "update_fps", "units": "f/s", "fixed": 0 }),
+        "update_dt": new performaceData({ "name": "update_dt", "units": "ms" }),
+        "draw": new performaceData({ "name": "draw", "units": "ms" }),
+        "draw_fps": new performaceData({ "name": "draw_fps", "units": "f/s", "fixed": 0 }),
+        "draw_dt": new performaceData({ "name": "draw_dt", "units": "ms" }),
+        "testCollisionGrid": new performaceData({ "name": "testCollisionGrid", "units": "ms" }),
+    };
     get performanceData() { return this._performanceData; }
     ;
     _loopLastTime = 0;
     get loopLastTime() { return this._loopLastTime; }
+    ;
+    _lastUpdate = 0;
+    get lastUpdate() { return this._lastUpdate; }
+    ;
+    _lastDraw = 0;
+    get lastDraw() { return this._lastDraw; }
+    ;
+    _targetUpdateFPS = 0;
+    get targetUpdateFPS() { return this._targetUpdateFPS; }
+    ;
+    _targetDrawFPS = 0;
+    get targetDrawFPS() { return this._targetDrawFPS; }
     ;
     _specialDebugDraws = [];
     get specialDebugDraws() { return this._specialDebugDraws; }
@@ -97,6 +125,8 @@ export class WorldFather2D {
     set specialDebugDraws(value) { this._specialDebugDraws = value; }
     ;
     constructor(containerID, inherited = {}) {
+        this._targetUpdateFPS = inherited["targetUpdateFPS"] ?? 60;
+        this._targetDrawFPS = inherited["targetDrawFPS"] ?? 60;
         const iconFont = new FontFace("iconFont", "url(../src/WorldFatherX/wf_Internals/SymbolsNerdFontMono-Regular.ttf)");
         iconFont.load().then((loadedFont) => {
             document.fonts.add(loadedFont);
@@ -116,15 +146,21 @@ export class WorldFather2D {
         this._halfScreenHeight = this._screenHeight * 0.5;
         this._screenRatio = inherited["screenRatio"] ?? 4 / 3;
         this._ratioChord = Math.sqrt(this._screenWidth * this._screenWidth + this._screenHeight * this._screenHeight);
-        this._container = ErrorManager.setIfExists(document.getElementById(containerID), `wf_Renderer.setRenderVars(): document.getElementById(${containerID}) did not exist, setting this.context`);
+        this._container = ErrorManager.setIfExists(document.getElementById(containerID), `wf_Renderer.setRenderVars(): document.getElementById(${containerID}) did not exist, setting this._container`);
         const canvasElement = document.createElement("canvas");
         canvasElement.id = containerID + "Canvas";
         canvasElement.style.width = "100%";
         canvasElement.style.height = "100%";
         canvasElement.style.display = "block";
+        const bufferCanvasElement = document.createElement("canvas");
+        bufferCanvasElement.id = containerID + "Buffer";
+        bufferCanvasElement.style.display = "none";
         this._container.appendChild(canvasElement);
+        this._container.appendChild(bufferCanvasElement);
         this._canvas = ErrorManager.setIfExists(this._container.querySelector("#" + containerID + "Canvas"), `wf_Renderer.setRenderVars(): this.container.querySelector(${"#" + containerID + "Canvas"}) did not exist, setting this.canvas`);
+        this._bufferCanvas = ErrorManager.setIfExists(this._container.querySelector("#" + containerID + "Buffer"), `wf_Renderer.setRenderVars(): this.container.querySelector(${"#" + containerID + "Buffer"}) did not exist, setting this.canvas`);
         this._context = ErrorManager.setIfExists(this._canvas.getContext("2d"), `wf_Renderer.setRenderVars(): this.canvas.getContext("2d") did not exist, setting this.context`);
+        this._bufferContext = ErrorManager.setIfExists(this._bufferCanvas.getContext("2d"), `wf_Renderer.setRenderVars(): this.canvas.getContext("2d") did not exist, setting this.context`);
         this._resizer = new ResizeObserver(e => {
             this._resize();
         });
@@ -188,51 +224,47 @@ export class WorldFather2D {
         this._currentCamera = ErrorManager.setIfExists(this._cameras[name], `baseWorldFather.swapCamera(): this.cameras[name] did not exist, setting this.currentCamera`);
     }
     _timeStep(t) {
-        const timeDiff = t - this._loopLastTime;
-        if (timeDiff > 16) {
-            if (debug_WorldFatherTimeStep)
-                this._performanceData["WorldFather._timeStep()"] = performance.now();
-            const deltaTime = timeDiff / 1000;
-            this._loopLastTime = t;
-            if (debug_logPerformance) {
-                this._performanceData["timeDiff"] = timeDiff;
-                this._performanceData["deltaTime"] = deltaTime;
-            }
-            this._currentScene._update(deltaTime);
-            this._currentCamera.cameraUpdate(deltaTime);
+        const deltaTime = (t - this._loopLastTime) / 1000;
+        this._loopLastTime = t;
+        const updateDT = (t - this._lastUpdate) / 1000;
+        const updateCheck = updateDT >= 1 / (this._targetUpdateFPS + 1);
+        if (updateCheck) {
+            this._lastUpdate = t;
+            this._update(updateDT);
+            this._performanceData["update_dt"]["value"] = updateDT;
+            this._performanceData["update_fps"]["value"] = 1 / updateDT;
+        }
+        const drawDT = (t - this._lastDraw) / 1000;
+        if (updateCheck && drawDT >= 1 / (this._targetDrawFPS + 1)) {
+            this._lastDraw = t;
             this._render();
-            if (debug_WorldFatherTimeStep)
-                this._performanceData["WorldFather._timeStep()"] = performance.now() - (this._performanceData["WorldFather._timeStep()"] ?? 0);
-            if (debug_logPerformance) {
-                this._logPerformance(t, timeDiff, deltaTime);
-            }
+            this._performanceData["draw_dt"]["value"] = drawDT;
+            this._performanceData["draw_fps"]["value"] = 1 / drawDT;
+        }
+        if (debug_renderPerformanceData) {
+            this._context.font = "20px monospace";
+            this._context.textAlign = "end";
+            const fps = 1 / deltaTime;
+            const g = 255 * Utils.percentBetween(fps, 0, 60, true);
+            this._context.fillStyle = new WFColor({ r: 255 - g, g: g, b: 0 }).toString();
+            this._performanceData["fps"]["value"] = fps;
+            this._performanceData["dt"]["value"] = deltaTime;
+            this._performanceData["dt_ms"]["value"] = deltaTime * 1000;
+            let loop = 0;
+            Object.entries(this._performanceData).forEach(([key, value]) => {
+                loop++;
+                this._context.fillText(value.toString(8), this.screenWidth - 15, loop * 25);
+            });
         }
         this._renderID = requestAnimationFrame((t) => this._timeStep(t));
     }
-    _logPerformance(timestamp, timeDiff, deltaTime) {
-        const namePadding = 35;
-        const valuePadding = 25;
-        const averagePadding = 25;
-        let outString = `\nTimestamp: ${timestamp}\n`;
-        outString += '\n'.padStart(namePadding + valuePadding + averagePadding + 6, "-");
-        outString += `${"Obj.Func.Var".padEnd(namePadding)} : ${"Value".padEnd(valuePadding)} : ${"Average".padEnd(averagePadding)}\n`;
-        outString += '\n'.padStart(namePadding + valuePadding + averagePadding + 6, "-");
-        Object.entries(this._performanceData).forEach(([name, value]) => {
-            outString += this._createLogRow(name, value, namePadding, valuePadding, averagePadding) + "\n";
-        });
-        outString += this._createLogRow("FPS", ((1 / this._performanceLogData["timeDiff_AVG"]) * 1000), namePadding, valuePadding, averagePadding) + "\n";
-        outString += ''.padEnd(namePadding + valuePadding + averagePadding + 6, "-");
-        console.log(outString);
-    }
-    _createLogRow(name, value, namePadding, valuePadding, averagePadding) {
-        const logDataMaxLeng = 10;
-        if (this._performanceLogData[name] == null)
-            this._performanceLogData[name] = [];
-        this._performanceLogData[name].push(value);
-        if (this._performanceLogData[name].length > logDataMaxLeng)
-            this._performanceLogData[name].unshift();
-        this._performanceLogData[name + "_AVG"] = this._performanceLogData[name].reduce((a, c) => a + c, 0) / this._performanceLogData[name].length;
-        return `${name.padStart(namePadding)} : ${`${value.toFixed(3)}ms`.padEnd(valuePadding)} : ${`(${this._performanceLogData[name + "_AVG"].toFixed(3)}ms)`.padEnd(averagePadding)}`;
+    _update(dt) {
+        if (debug_renderPerformanceData)
+            this._performanceData["update"]["value"] = performance.now();
+        this._currentScene._update(dt);
+        this._currentCamera.cameraUpdate(dt);
+        if (debug_renderPerformanceData)
+            this._performanceData["update"]["value"] = performance.now() - this._performanceData["update"]["value"];
     }
     _resize() {
         let canvasBoundingBox = this._canvas.getBoundingClientRect();
@@ -240,30 +272,30 @@ export class WorldFather2D {
         const height = canvasBoundingBox.height;
         this._canvas.width = this.screenWidth;
         this._canvas.height = this.screenHeight;
+        this._bufferCanvas.width = this.screenWidth;
+        this._bufferCanvas.height = this.screenHeight;
         this._scaleMod = Math.sqrt(width * width + height * height) / this._ratioChord;
         this._screenCenter = { x: this.screenWidth * 0.5, y: this.screenHeight * 0.5 };
-        if (this._context) {
-            this._context.textAlign = "center";
-            this._context.textBaseline = "middle";
-        }
     }
     _render() {
-        const ctx = this._context;
-        const currentScene = this._currentScene;
-        const currentCamera = this._currentCamera;
-        ctx.save();
+        if (debug_renderPerformanceData)
+            this._performanceData["draw"]["value"] = performance.now();
+        this._bufferContext.save();
         this._setupGlobalCamera();
-        currentScene._draw(ctx);
+        this._currentScene._draw(this._bufferContext);
         if (debug_drawCamera)
-            currentCamera._draw(ctx);
-        ctx.restore();
+            this._currentCamera._draw(this._bufferContext);
+        this._bufferContext.restore();
+        this._context.drawImage(this._bufferCanvas, 0, 0);
+        if (debug_renderPerformanceData)
+            this._performanceData["draw"]["value"] = performance.now() - this._performanceData["draw"]["value"];
     }
     _setupGlobalCamera() {
         const currentCamera = this._currentCamera;
-        this._context.translate(this._screenCenter.x, this._screenCenter.y);
-        this._context.scale((currentCamera.scaleX), (currentCamera.scaleY));
-        this.context.rotate(Utils.getRadians(-currentCamera.worldRotation));
-        this._context.translate(-currentCamera.worldPositionX, -currentCamera.worldPositionY);
+        this._bufferContext.translate(this._screenCenter.x, this._screenCenter.y);
+        this._bufferContext.scale((currentCamera.scaleX), (currentCamera.scaleY));
+        this._bufferContext.rotate(Utils.getRadians(-currentCamera.worldRotation));
+        this._bufferContext.translate(-currentCamera.worldPositionX, -currentCamera.worldPositionY);
     }
     updateCollisionGrid(object, collisionGrid) {
         const objectCells = object.getGridCells();
@@ -276,8 +308,8 @@ export class WorldFather2D {
         }
     }
     testCollisionGrid(collisionGrid) {
-        if (debug_WorldFatherTestCollisionGrid)
-            this._performanceData["WorldFather.testCollisionGrid()"] = performance.now();
+        if (debug_renderPerformanceData)
+            this._performanceData["testCollisionGrid"]["value"] = performance.now();
         if (debug_collisionCells)
             this._cellsForDebug = [];
         let neighbourRepeatChecker = new Set([]);
@@ -293,8 +325,8 @@ export class WorldFather2D {
                 }
             }
         }
-        if (debug_WorldFatherTestCollisionGrid)
-            this._performanceData["WorldFather.testCollisionGrid()"] = performance.now() - (this._performanceData["WorldFather.testCollisionGrid()"] ?? 0);
+        if (debug_renderPerformanceData)
+            this._performanceData["testCollisionGrid"]["value"] = performance.now() - this._performanceData["testCollisionGrid"]["value"];
     }
     getCollisionNeighbours(cellPosition, collisionGrid) {
         const tempNeightbours = [];

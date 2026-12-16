@@ -8,6 +8,8 @@ export class Utils
 	static readonly Tau = 2 * Math.PI;
 	static readonly random = this.mulberry32();
 
+	static delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 	// Math-Likes
 
 	static absolute(x: number)
@@ -66,6 +68,17 @@ export class Utils
 		}
 
 		return total;
+	}
+
+	static getAngleBetween(x1: number, y1: number, x2: number, y2: number)
+	{
+		return this.forceMod(Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI), 360);
+	}
+
+	static percentBetween(current: number, lower: number, upper: number, clamp: boolean = false)
+	{
+		const amount = (current - lower) / (upper - lower);
+		return (clamp) ? this.clamp(amount, 0, 1) : amount;
 	}
 
 	// Shape Helpers
@@ -245,6 +258,12 @@ export class Utils
 	static getRandomChance(decimalChance: number, randomIn = this.random())
 	{
 		return randomIn <= decimalChance;
+	}
+
+	static getRandomAngleBetween(a1: number, a2: number)
+	{
+		if(a1 > a2) return this.forceMod(this.getRandomFloat(a1 - 360, a2), 360);
+		return this.getRandomFloat(a1, a2)
 	}
 
 	// detection Helpers

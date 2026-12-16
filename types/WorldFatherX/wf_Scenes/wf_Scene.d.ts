@@ -41,5 +41,6 @@ export declare class Scene {
     _mouseEvent(coords: MouseEvent, data?: {}): void;
     mouseEvent(worldCoords: Point2D, coords: MouseEvent, data?: {}): void;
     onMouseEvent(worldCoords: Point2D, coords: MouseEvent, data?: {}): void;
+    transferDataTo(key: string, value: unknown): void;
 }
 //# sourceMappingURL=wf_Scene.d.ts.map

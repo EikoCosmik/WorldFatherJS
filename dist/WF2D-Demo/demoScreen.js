@@ -11,6 +11,7 @@ import { statusBars } from "./Tests/statusBars.js";
 import { gridScene } from "./Tests/gridScene.js";
 import { svgImport } from "./Tests/svgImport.js";
 import { AsteroidsMenuScene } from "./Demos/Asteroids.js";
+import { saveLoad } from "./Tests/saveLoad.js";
 export class demoScreen extends Scene {
     onSetup() {
         this.addEntity(Grid, { name: "mainMenuGrid", height: this.WorldFather.screenHeight, width: this.WorldFather.screenWidth, gridColumns: ["100", "1fr", "100"], gridRows: ["100", "200", "1fr", "100"] });
@@ -51,6 +52,9 @@ export class TestScenes extends Scene {
         this.addEntity(Button, { name: "XXXXX20", borderColor: defaultBorderColor, text: ["Cosmik Hysteria Logo"], onClick: (worldCoords, coords, data = {}) => { if (data["type"] == "up")
                 this.WorldFather.createAndOrSwap(cosmikHysteriaLogo, "Examples_cosmikHysteriaLogo"); } });
         this.importantObjects["XXXXX20"].setParent(this.importantObjects["menu"].getCellReference(2, 0), true);
+        this.addEntity(Button, { name: "XXXXX21", borderColor: defaultBorderColor, text: ["saveLoad"], onClick: (worldCoords, coords, data = {}) => { if (data["type"] == "up")
+                this.WorldFather.createAndOrSwap(saveLoad, "saveLoad"); } });
+        this.importantObjects["XXXXX21"].setParent(this.importantObjects["menu"].getCellReference(2, 1), true);
     }
 }
 export class Demos extends Scene {

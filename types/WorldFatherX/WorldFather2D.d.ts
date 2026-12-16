@@ -1,5 +1,5 @@
 import { Scene } from "./wf_Scenes/wf_Scene.js";
-import { Point2D } from "./wf_CustomTypes.js";
+import { performaceData, Point2D } from "./wf_CustomTypes.js";
 import { Entity } from "./wf_Entities/wf_Entity/wf_Entity.js";
 import { CameraEntity } from "./wf_Entities/wf_InternalEntities/wf_Camera.js";
 export declare class WorldFather2D {
@@ -23,8 +23,12 @@ export declare class WorldFather2D {
     get container(): HTMLElement;
     private _canvas;
     get canvas(): HTMLCanvasElement;
+    private _bufferCanvas;
+    get bufferCanvas(): HTMLCanvasElement;
     private _context;
     get context(): CanvasRenderingContext2D;
+    private _bufferContext;
+    get bufferContext(): CanvasRenderingContext2D;
     private _screenWidth;
     get screenWidth(): number;
     private _screenHeight;
@@ -55,12 +59,18 @@ export declare class WorldFather2D {
     get rawUp(): MouseEvent | undefined;
     private _cellsForDebug;
     get cellsForDebug(): [number, number, string][];
-    private _performanceLogData;
-    get performanceLogData(): Record<string, any>;
-    private _performanceData;
-    get performanceData(): Record<string, number>;
+    _performanceData: Record<string, performaceData>;
+    get performanceData(): Record<string, performaceData>;
     private _loopLastTime;
     get loopLastTime(): number;
+    private _lastUpdate;
+    get lastUpdate(): number;
+    private _lastDraw;
+    get lastDraw(): number;
+    private _targetUpdateFPS;
+    get targetUpdateFPS(): number;
+    private _targetDrawFPS;
+    get targetDrawFPS(): number;
     private _specialDebugDraws;
     get specialDebugDraws(): any[][];
     set specialDebugDraws(value: any[][]);
@@ -75,8 +85,7 @@ export declare class WorldFather2D {
     addCamera(name: string, overrides?: Record<string, any>): void;
     swapCamera(name: string): void;
     _timeStep(t: number): void;
-    _logPerformance(timestamp: number, timeDiff: number, deltaTime: number): void;
-    _createLogRow(name: string, value: number, namePadding: number, valuePadding: number, averagePadding: number): string;
+    _update(dt: number): void;
     _resize(): void;
     _render(): void;
     _setupGlobalCamera(): void;

@@ -11,14 +11,15 @@ export class WFColor {
         this.a = a;
     }
     toString() {
-        return `#${this.cleanNumber(this.r)}${this.cleanNumber(this.g)}${this.cleanNumber(this.b)}${this.cleanNumber(this.a)}`;
+        const string = `#${this.cleanNumber(this.r)}${this.cleanNumber(this.g)}${this.cleanNumber(this.b)}${this.cleanNumber(this.a)}`;
+        return string;
     }
     invertString() {
         return `#${this.cleanNumber(255 - this.r)}${this.cleanNumber(255 - this.g)}${this.cleanNumber(255 - this.b)}${this.cleanNumber(this.a)}`;
     }
     cleanNumber(num) {
-        const clamped = Utils.clamp(num, 0, 255);
-        return clamped.toString(16).padStart(2, '0');
+        return Math.trunc(Utils.clamp(num, 0, 255)).toString(16).padStart(2, '0');
+        ;
     }
 }
 export class WFColors {

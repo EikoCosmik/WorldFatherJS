@@ -3,6 +3,7 @@ export class Utils {
     static maxRadians = 2 * Math.PI;
     static Tau = 2 * Math.PI;
     static random = this.mulberry32();
+    static delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     static absolute(x) {
         let mask = x >> 31;
         return (x + mask) ^ mask;
@@ -40,6 +41,13 @@ export class Utils {
             currentPower *= inputBase;
         }
         return total;
+    }
+    static getAngleBetween(x1, y1, x2, y2) {
+        return this.forceMod(Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI), 360);
+    }
+    static percentBetween(current, lower, upper, clamp = false) {
+        const amount = (current - lower) / (upper - lower);
+        return (clamp) ? this.clamp(amount, 0, 1) : amount;
     }
     static getShape(points, fitToFace = true) {
         const outShape = [];
@@ -170,6 +178,11 @@ export class Utils {
     }
     static getRandomChance(decimalChance, randomIn = this.random()) {
         return randomIn <= decimalChance;
+    }
+    static getRandomAngleBetween(a1, a2) {
+        if (a1 > a2)
+            return this.forceMod(this.getRandomFloat(a1 - 360, a2), 360);
+        return this.getRandomFloat(a1, a2);
     }
     static isOnEdge(x, y, x1, y1, x2, y2) {
         const dx = (x2 - x1);

@@ -7,7 +7,7 @@ import { Utils } from "../wf_Utils.js";
 
 export class Scene
 {
-	private _layers: Record<string, Entity[]> = { "_hindGrid": [], "default": [], "_foreGround": [], "_topUI": [] };
+	private _layers: Record<string, Entity[]> = { "_hindGrid": [], "_hindGround": [], "default": [], "_foreGround": [], "_topUI": [] };
 	get layers(): Record<string, Entity[]> { return this._layers};
 
 	private _gridSize: number = 100;
@@ -298,6 +298,20 @@ export class Scene
 	onMouseEvent(worldCoords: Point2D, coords: MouseEvent, data = {}) { }
 
 	// #endregion ==============| Mouse Events |=========================
+
+	// #region ==========================================================
+	// #region =================| Reference |=========================
+	// #region ==========================================================
+
+	transferDataTo(key: string, value: unknown): void
+	{
+		if (key in this)
+		{
+			(this as Record<string, unknown>)[key] = value;
+		}
+	}
+
+	// #endregion ==============| Reference |=========================
 
 	// --------------------------------------------------------------------------------------------------------------------------------------------------
 	// --------------------------------------------------------------------------------------------------------------------------------------------------

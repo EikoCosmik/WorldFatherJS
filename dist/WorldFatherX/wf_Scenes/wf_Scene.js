@@ -2,7 +2,7 @@ import { ErrorManager } from "../wf_ErrorManager.js";
 import { debug_sceneCenter, debug_sceneCenterRings, debug_collisionGrid, debug_collisionCells } from "../wf_DebugSwitches.js";
 import { Utils } from "../wf_Utils.js";
 export class Scene {
-    _layers = { "_hindGrid": [], "default": [], "_foreGround": [], "_topUI": [] };
+    _layers = { "_hindGrid": [], "_hindGround": [], "default": [], "_foreGround": [], "_topUI": [] };
     get layers() { return this._layers; }
     ;
     _gridSize = 100;
@@ -196,5 +196,10 @@ export class Scene {
     }
     mouseEvent(worldCoords, coords, data = {}) { }
     onMouseEvent(worldCoords, coords, data = {}) { }
+    transferDataTo(key, value) {
+        if (key in this) {
+            this[key] = value;
+        }
+    }
 }
 //# sourceMappingURL=wf_Scene.js.map
