@@ -1,0 +1,62 @@
+import { WorldFatherGL } from "../WorldFatherGL.js";
+export declare class Entity {
+    worldfather: WorldFatherGL;
+    renderable: {
+        vao: WebGLVertexArrayObject;
+        count: number;
+    };
+    orientation: [number, number, number, number];
+    corners: number[];
+    protected _width: number;
+    get width(): number;
+    set width(value: number);
+    protected _height: number;
+    get height(): number;
+    set height(value: number);
+    protected _halfWidth: number;
+    get halfWidth(): number;
+    protected _halfHeight: number;
+    get halfHeight(): number;
+    protected _scaleX: number;
+    get scaleX(): number;
+    set scaleX(value: number);
+    protected _scaleY: number;
+    get scaleY(): number;
+    set scaleY(value: number);
+    protected _scaleZ: number;
+    get scaleZ(): number;
+    set scaleZ(value: number);
+    protected _maxRadius: number;
+    get maxRadius(): number;
+    protected _positionX: number;
+    get positionX(): number;
+    set positionX(value: number);
+    protected _positionY: number;
+    get positionY(): number;
+    set positionY(value: number);
+    protected _positionZ: number;
+    get positionZ(): number;
+    set positionZ(value: number);
+    protected _rotationX: number;
+    get rotationX(): number;
+    set rotationX(value: number);
+    protected _rotationY: number;
+    get rotationY(): number;
+    set rotationY(value: number);
+    protected _rotationZ: number;
+    get rotationZ(): number;
+    set rotationZ(value: number);
+    constructor(inherited?: Record<string, any>);
+    fromAxis(ax: number, ay: number, az: number, angle: number): [number, number, number, number];
+    multiply([ax, ay, az, aw]: [number, number, number, number], [bx, by, bz, bw]: [number, number, number, number]): [number, number, number, number];
+    toMatrix([x, y, z, w]: [number, number, number, number]): Float32Array<ArrayBuffer>;
+    getWorldVertices(corners: number[][], m: Float32Array, pos: number[]): number[][];
+    _update(dt: number): void;
+    _draw(gl: WebGL2RenderingContext): void;
+    createShape(rows: number[], indices: number[]): {
+        vao: WebGLVertexArrayObject;
+        count: number;
+    };
+    attribute(name: string, size: number, offset: number): void;
+}
+//# sourceMappingURL=wf_Entity.d.ts.map

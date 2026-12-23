@@ -1,0 +1,1 @@
+{"version":3,"file":"wf_ImageBox.d.ts","sourceRoot":"","sources":["../../../../src/WorldFatherWGL/wf_Entities/wf_UITemplates/wf_ImageBox.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,2BAA2B,CAAC;AAInD,qBAAa,QAAS,SAAQ,MAAM;IAEnC,YAAY,SAAS,GAAE,MAAM,CAAC,MAAM,EAAE,GAAG,CAAM,EAW9C;IAEQ,IAAI,CAAC,GAAG,EAAE,wBAAwB,GAAG,IAAI,CAKjD;CACD"}

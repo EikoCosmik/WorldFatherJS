@@ -1,0 +1,13 @@
+export const debug_drawCamera = false;
+export const debug_collisionGrid = false;
+export const debug_collisionCells = false;
+export const debug_sceneCenterRings = false;
+export const debug_sceneCenter = false;
+const toggleAllEntitySwitches = false;
+export const debug_EntityDirection = true && toggleAllEntitySwitches;
+export const debug_EntityVerticies = false && toggleAllEntitySwitches;
+export const debug_EntityBoundingBox = true && toggleAllEntitySwitches;
+export const debug_EntityNormals = false && toggleAllEntitySwitches;
+export const debug_EntityCircumscribeRadius = true && toggleAllEntitySwitches;
+export const debug_renderPerformanceData = true;
+//# sourceMappingURL=wf_DebugSwitches.js.map

@@ -35,6 +35,12 @@ body
 	position: relative;
 }
 
+.screen.widescreen
+{
+	aspect-ratio: 16/9;
+	width: min(80cqw, calc(80cqh * 16 / 9));
+}
+
 .screen::before
 {
 	content: "If you can read this, something went wrong! Did you forget to compile?";

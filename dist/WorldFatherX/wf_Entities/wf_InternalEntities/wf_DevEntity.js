@@ -1,5 +1,5 @@
-import { Entity } from "../../../WorldFatherX/wf_Entities/wf_Entity/wf_Entity.js";
-import { WFColors, WFColorUtils } from "../../../WorldFatherX/wf_Colors.js";
+import { Entity } from "../wf_Entity/wf_Entity.js";
+import { WFColors, WFColorUtils } from "../../wf_Colors.js";
 export class DevEntity extends Entity {
     originalColor = WFColors.magenta;
     invertedColor = WFColors.magenta;

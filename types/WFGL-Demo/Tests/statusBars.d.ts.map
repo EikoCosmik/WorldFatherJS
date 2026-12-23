@@ -1,0 +1,1 @@
+{"version":3,"file":"statusBars.d.ts","sourceRoot":"","sources":["../../../src/WFGL-Demo/Tests/statusBars.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,KAAK,EAAE,MAAM,0CAA0C,CAAC;AAEjE,qBAAa,UAAW,SAAQ,KAAK;IAEpC,OAAO,CAAC,UAAU,CAAa;IAEtB,OAAO,IAAI,IAAI,CAkCvB;IAEQ,MAAM,CAAC,EAAE,EAAE,MAAM,GAAG,IAAI,CAWhC;CACD"}

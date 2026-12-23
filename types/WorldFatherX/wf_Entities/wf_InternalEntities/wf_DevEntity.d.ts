@@ -1,5 +1,5 @@
-import { Entity } from "../../../WorldFatherX/wf_Entities/wf_Entity/wf_Entity.js";
-import { Point2D } from "../../../WorldFatherX/wf_CustomTypes.js";
+import { Entity } from "../wf_Entity/wf_Entity.js";
+import { Point2D } from "../../wf_CustomTypes.js";
 export declare class DevEntity extends Entity {
     private originalColor;
     private invertedColor;
